@@ -112,148 +112,59 @@
 
         <RegistryValue Root="HKLM" Key="SOFTWARE\Classes\Applications\VookiImageViewer.exe\shell\open" Name="FriendlyAppName" Value="VookiImageViewer" Type="string" />
 
-        <ProgId Id="VookiImageViewer.Image" Advertise="yes">
+        <!-- Must not be advertised. An advertised verb is launched through the Windows Installer,
+             which checks the whole feature and may start a repair requiring the original MSI. -->
+        <!-- The verb belongs to the ProgId, so it is defined only once, in the first extension. -->
+        <ProgId Id="VookiImageViewer.Image" Advertise="no">
             <Extension Id="jpg">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
+                <Verb Id="open" Command="open" TargetFile="CM_FP_VookiImageViewer.exe" Argument="&quot;%1&quot;" />
             </Extension>
-            <Extension Id="png">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="jpeg">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="bmp">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="gif">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="pbm">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="pgm">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="ppm">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="xbm">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="xpm">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="tif">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="tiff">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="webp">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="tga">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="wbmp">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="pcx">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="pic">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="psd">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="ras">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="rgb">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="rgba">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="bw">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="sgi">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="xcf">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="raf">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="mos">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="cr2">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="erf">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="dng">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="mrw">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="nef">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="orf">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="rw2">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="pef">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="x3f">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="srw">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="arw">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="heic">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="heif">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="ani">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="jxl">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="qoi">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="pfm">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="pxr">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="sct">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="ff">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
-            <Extension Id="tim">
-                <Verb Id="open" Command="open" Argument="&quot;%1&quot;" />
-            </Extension>
+            <Extension Id="png" />
+            <Extension Id="jpeg" />
+            <Extension Id="bmp" />
+            <Extension Id="gif" />
+            <Extension Id="pbm" />
+            <Extension Id="pgm" />
+            <Extension Id="ppm" />
+            <Extension Id="xbm" />
+            <Extension Id="xpm" />
+            <Extension Id="tif" />
+            <Extension Id="tiff" />
+            <Extension Id="webp" />
+            <Extension Id="tga" />
+            <Extension Id="wbmp" />
+            <Extension Id="pcx" />
+            <Extension Id="pic" />
+            <Extension Id="psd" />
+            <Extension Id="ras" />
+            <Extension Id="rgb" />
+            <Extension Id="rgba" />
+            <Extension Id="bw" />
+            <Extension Id="sgi" />
+            <Extension Id="xcf" />
+            <Extension Id="raf" />
+            <Extension Id="mos" />
+            <Extension Id="cr2" />
+            <Extension Id="erf" />
+            <Extension Id="dng" />
+            <Extension Id="mrw" />
+            <Extension Id="nef" />
+            <Extension Id="orf" />
+            <Extension Id="rw2" />
+            <Extension Id="pef" />
+            <Extension Id="x3f" />
+            <Extension Id="srw" />
+            <Extension Id="arw" />
+            <Extension Id="heic" />
+            <Extension Id="heif" />
+            <Extension Id="ani" />
+            <Extension Id="jxl" />
+            <Extension Id="qoi" />
+            <Extension Id="pfm" />
+            <Extension Id="pxr" />
+            <Extension Id="sct" />
+            <Extension Id="ff" />
+            <Extension Id="tim" />
         </ProgId>
     </CPackWiXFragment>
 </CPackWiXPatch>
