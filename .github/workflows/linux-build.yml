@@ -16,7 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         toolchain: [gcc, clang]
-        distribution: [stonking, resolute]
+        distribution: [tenacious, stonking, resolute]
     name: ubuntu ${{matrix.distribution}}
     uses: ./.github/workflows/reusable_linux_build.yml
     with:
@@ -44,7 +44,7 @@ jobs:
       fail-fast: false
       matrix:
         toolchain: [gcc, clang]
-        distribution: [45, 44, 43]
+        distribution: [46, 45, 44]
     name: fedora ${{matrix.distribution}}
     uses: ./.github/workflows/reusable_linux_build.yml
     with:
