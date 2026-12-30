@@ -1,0 +1,29 @@
+<CPackWiXPatch>
+    <CPackWiXFragment Id="CM_CP_VookiImageViewer.exe">
+        <!-- Capabilities keys for Vista/7 "Set Program Access and Defaults" -->
+        <RegistryValue Root="HKLM" Key="SOFTWARE\VookiImageViewer\Capabilities" Name="ApplicationDescription" Value="Lightweight image viewer for a fast image preview." Type="string" />
+        <RegistryValue Root="HKLM" Key="SOFTWARE\VookiImageViewer\Capabilities" Name="ApplicationIcon" Value="[INSTALL_ROOT]VookiImageViewer.exe,0" Type="string" />
+        <RegistryValue Root="HKLM" Key="SOFTWARE\VookiImageViewer\Capabilities" Name="ApplicationName" Value="VookiImageViewer" Type="string" />
+        <RegistryValue Root="HKLM" Key="SOFTWARE\VookiImageViewer\Capabilities\DefaultIcon" Value="[INSTALL_ROOT]VookiImageViewer.exe,1" Type="string" />
+        <RegistryValue Root="HKLM" Key="SOFTWARE\VookiImageViewer\Capabilities\shell\Open\command" Value="&quot;[INSTALL_ROOT]VookiImageViewer.exe&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKLM" Key="SOFTWARE\RegisteredApplications" Name="VookiImageViewer" Value="SOFTWARE\VookiImageViewer\Capabilities" Type="string" />
+
+        <!-- App Paths to support Start,Run -> "myapp" -->
+        <RegistryValue Root="HKLM" Key="SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\VookiImageViewer.exe" Value="[!VookiImageViewer.exe]" Type="string" />
+        <RegistryValue Root="HKLM" Key="SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\VookiImageViewer.exe" Name="Path" Value="[INSTALL_ROOT]" Type="string" />
+
+        <!-- Extend to the "open with" list + Win7 jump menu pinning  -->
+        <RegistryValue Root="HKLM" Key="SOFTWARE\Classes\Applications\VookiImageViewer.exe\shell\open" Name="FriendlyAppName" Value="VookiImageViewer" Type="string" />
+        <RegistryValue Root="HKLM" Key="SOFTWARE\Classes\Applications\VookiImageViewer.exe\shell\open\command" Value="&quot;[#CM_FP_VookiImageViewer.exe]&quot; &quot;%1&quot;" Type="string" />
+
+        <!-- Plain registry values are used on purpose instead of the ProgId and Extension elements.
+             An advertised verb is launched through the Windows Installer, which may start a repair requiring
+             the original MSI. The Extension element also takes over the default value of the extension,
+             but the default application is the user's choice made in the Windows Settings. -->
+        <RegistryValue Root="HKLM" Key="SOFTWARE\Classes\VookiImageViewer.Image" Value="VookiImageViewer Image" Type="string" />
+        <RegistryValue Root="HKLM" Key="SOFTWARE\Classes\VookiImageViewer.Image\DefaultIcon" Value="&quot;[#CM_FP_VookiImageViewer.exe]&quot;,0" Type="string" />
+        <RegistryValue Root="HKLM" Key="SOFTWARE\Classes\VookiImageViewer.Image\shell\open\command" Value="&quot;[#CM_FP_VookiImageViewer.exe]&quot; &quot;%1&quot;" Type="string" />
+
+        <!-- Generated from WINDOWS_FILE_EXTENSIONS, see platform/windows/CPack.cmake -->
+@WIX_FILE_ASSOCIATIONS@    </CPackWiXFragment>
+</CPackWiXPatch>

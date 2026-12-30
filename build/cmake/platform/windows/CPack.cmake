@@ -44,6 +44,14 @@ if(NOT CPACK_GENERATOR)
     SET(CPACK_GENERATOR 7Z ZIP WIX)
 endif()
 
+# File extensions registered by the MSI package.
+SET(WINDOWS_FILE_EXTENSIONS
+        jpg png jpeg bmp gif pbm pgm ppm xbm xpm tif tiff
+        webp tga wbmp pcx pic psd ras rgb rgba bw sgi xcf
+        raf mos cr2 erf dng mrw nef orf rw2 pef x3f srw
+        arw heic heif ani jxl qoi pfm pxr sct ff tim
+)
+
 foreach(GENERATOR IN LISTS CPACK_GENERATOR)
     MESSAGE("-- ${GENERATOR} packaging requested")
 
@@ -61,7 +69,16 @@ foreach(GENERATOR IN LISTS CPACK_GENERATOR)
         SET(CPACK_WIX_ARCHITECTURE "${WINDOWS_ARCH}")
         SET(CPACK_WIX_PROPERTY_ARPURLINFOABOUT "https://vookiimageviewer.cz/")
         SET(CPACK_WIX_PROPERTY_ARPHELPLINK "https://vookiimageviewer.cz/")
-        SET(CPACK_WIX_PATCH_FILE "${PACKAGE_SUPPORT_DIR}/cpack-wix-patches/registry.xml")
+
+        SET(WIX_FILE_ASSOCIATIONS "")
+        foreach(EXTENSION IN LISTS WINDOWS_FILE_EXTENSIONS)
+            STRING(APPEND WIX_FILE_ASSOCIATIONS
+                    "        <RegistryValue Root=\"HKLM\" Key=\"SOFTWARE\\Classes\\Applications\\VookiImageViewer.exe\\SupportedTypes\" Name=\".${EXTENSION}\" Value=\"\" Type=\"string\" />\n"
+                    "        <RegistryValue Root=\"HKLM\" Key=\"SOFTWARE\\Classes\\.${EXTENSION}\\OpenWithProgids\" Name=\"VookiImageViewer.Image\" Value=\"\" Type=\"string\" />\n"
+                    "        <RegistryValue Root=\"HKLM\" Key=\"SOFTWARE\\VookiImageViewer\\Capabilities\\FileAssociations\" Name=\".${EXTENSION}\" Value=\"VookiImageViewer.Image\" Type=\"string\" />\n")
+        endforeach()
+        CONFIGURE_FILE("${PACKAGE_SUPPORT_DIR}/cpack-wix-patches/registry.xml.in" "${CMAKE_BINARY_DIR}/cpack-wix-patches/registry.xml" @ONLY)
+        SET(CPACK_WIX_PATCH_FILE "${CMAKE_BINARY_DIR}/cpack-wix-patches/registry.xml")
 
         STRING(REGEX REPLACE "^[0-9][0-9]([0-9][0-9]\\.[0-9][0-9]\\.[0-9][0-9]).*" "\\1" VERSION_FOR_WIX "${VERSION}")
         SET(WIX_CUSTOM_XMLNS_EXPANDED "@CPACK_WIX_CUSTOM_XMLNS_EXPANDED@")
