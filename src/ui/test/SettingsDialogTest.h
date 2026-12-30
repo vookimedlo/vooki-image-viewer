@@ -35,4 +35,5 @@ private slots:
     void shortcuts() const;
     void onToolButtonBorderColorClicked() const;
     void onToolButtonBackgroundColorClicked() const;
+    void onDefaultApplicationsClicked() const;
 };

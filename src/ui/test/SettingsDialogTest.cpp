@@ -174,3 +174,20 @@ void SettingsDialogTest::onToolButtonBackgroundColorClicked() const
     QCOMPARE(dialog.getUserSettings().value(SETTINGS_IMAGE_BORDER_COLOR).value<QColor>(), redColor);
     QCOMPARE(dialog.getUserSettings().value(SETTINGS_IMAGE_BACKGROUND_COLOR).value<QColor>(), dialog.m_pickerValidColor);
 }
+
+void SettingsDialogTest::onDefaultApplicationsClicked() const
+{
+    auto defaultSettings = std::make_unique<QSettings>(QSettingsMock::nullFormat, QSettings::UserScope, "test5", "test5");
+    auto userSettings = std::make_unique<QSettings>(QSettingsMock::nullFormat, QSettings::UserScope, "test6", "test6");
+
+    const SettingsDialogMock dialog { std::move(defaultSettings), std::move(userSettings) };
+
+#ifdef Q_OS_WIN
+    QVERIFY(!dialog.ui()->pushButtonDefaultApplications->isHidden());
+#else
+    QVERIFY(dialog.ui()->pushButtonDefaultApplications->isHidden());
+#endif
+
+    dialog.ui()->pushButtonDefaultApplications->click();
+    QCOMPARE(dialog.m_openedUrl, QUrl("ms-settings:defaultapps?registeredAppMachine=VookiImageViewer"));
+}
