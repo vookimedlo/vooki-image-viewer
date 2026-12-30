@@ -13,6 +13,7 @@ VookiImageViewer - a tool for showing images.
 #include <QtConcurrent>
 #include <qcorofuture.h>
 
+// Describes how the stored image is shown: mirrored horizontally at first, then rotated clockwise
 QString MetadataExtractor::orientationDescription(const int64_t orientation)
 {
     switch (orientation)
@@ -26,13 +27,13 @@ QString MetadataExtractor::orientationDescription(const int64_t orientation)
         case 4:
             return tr("180°, mirrored", "Image Description");
         case 5:
-            return tr("90°", "Image Description");
-        case 6:
-            return tr("90°, mirrored", "Image Description");
-        case 7:
-            return tr("270°", "Image Description");
-        case 8:
             return tr("270°, mirrored", "Image Description");
+        case 6:
+            return tr("90°", "Image Description");
+        case 7:
+            return tr("90°, mirrored", "Image Description");
+        case 8:
+            return tr("270°", "Image Description");
         default: // EXIF does not use the 0 for the orientation encoding
             return {};
     }
