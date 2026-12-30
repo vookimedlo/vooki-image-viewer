@@ -24,8 +24,10 @@ VookiImageViewer - a tool for showing images.
 #include "ui_AboutDialog.h"
 #include "ui_AboutSupportedFormatsDialog.h"
 #include <QAction>
+#include <QContextMenuEvent>
 #include <QFileSystemModel>
 #include <QImageReader>
+#include <QMenu>
 #include <QMessageBox>
 #include <QStandardPaths>
 
@@ -159,6 +161,35 @@ void MainWindow::changeEvent(QEvent *event)
         }
     }
     QMainWindow::changeEvent(event);
+}
+
+void MainWindow::contextMenuEvent(QContextMenuEvent *event)
+{
+    // Handles the toolbar and docks only.
+    QMainWindow::contextMenuEvent(event);
+
+    if (event->isAccepted() || !centralWidget()->geometry().contains(event->pos()))
+        return;
+
+    // Offer the same menu above the image, because it might be the only visible part of the window.
+    QMenu * const popupMenu = createPopupMenu();
+    popupMenu->setAttribute(Qt::WA_DeleteOnClose);
+    popupMenu->popup(event->globalPos());
+    event->accept();
+}
+
+QMenu *MainWindow::createPopupMenu()
+{
+    QMenu *popupMenu = QMainWindow::createPopupMenu();
+    if (popupMenu == nullptr)
+        popupMenu = new QMenu(this);
+
+    // A hidden menubar could be otherwise restored only by its shortcut.
+    popupMenu->addSeparator();
+    popupMenu->addAction(m_ui.actionMenuBar);
+    popupMenu->addAction(m_ui.actionStatusBar);
+
+    return popupMenu;
 }
 
 QString MainWindow::getRecentFile(const qsizetype item) const

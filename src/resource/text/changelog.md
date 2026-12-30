@@ -3,6 +3,8 @@
 --------------------------------------------------------------
 ## Unreleased
 - Core: Qt 6.12 support.
+- Core: The menubar can be hidden and it is hidden in the fullscreen mode by default. Not available on macOS. \[[#20](https://github.com/vookimedlo/vooki-image-viewer/issues/20)\]
+- Core: Panels can be shown and hidden from the context menu of the image.
 - Build: Wix7 used for Windows installer.
 - Build: Minimal macOS version set to 26.0 (the last two major versions are supported).
 - Components: Updated to the latest versions.

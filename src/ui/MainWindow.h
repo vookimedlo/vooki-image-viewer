@@ -35,10 +35,12 @@ public:
         GENERAL_ERROR
     };
 
+    [[nodiscard]] QMenu *createPopupMenu() override;
     HANDLE_RESULT_E handleImagePath(const QString &path, bool addToRecentFiles = true);
 
 protected:
     void changeEvent(QEvent *) override;
+    void contextMenuEvent(QContextMenuEvent *event) override;
     [[nodiscard]] QString getRecentFile(qsizetype item) const;
     static void loadTranslators();
     void propagateBackgroundSettings() const;

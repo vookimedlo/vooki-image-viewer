@@ -33,7 +33,12 @@ void Settings::initializeSettings(QSettings * const defaultSettings)
     defaultSettings->setValue(SETTINGS_WINDOW_HIDE_TOOLBAR, false);
     defaultSettings->setValue(SETTINGS_WINDOW_HIDE_NAVIGATION, false);
     defaultSettings->setValue(SETTINGS_WINDOW_HIDE_INFORMATION, false);
+#ifdef Q_OS_MACOS
+    // The native macOS menubar cannot be hidden.
     defaultSettings->setValue(SETTINGS_FULLSCREEN_HIDE_MENUBAR, false);
+#else
+    defaultSettings->setValue(SETTINGS_FULLSCREEN_HIDE_MENUBAR, true);
+#endif
     defaultSettings->setValue(SETTINGS_FULLSCREEN_HIDE_STATUSBAR, true);
     defaultSettings->setValue(SETTINGS_FULLSCREEN_HIDE_TOOLBAR, true);
     defaultSettings->setValue(SETTINGS_FULLSCREEN_HIDE_NAVIGATION, true);
