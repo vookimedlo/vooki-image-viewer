@@ -17,6 +17,8 @@ VookiImageViewer - a tool for showing images.
 
 class StatusBar : public QStatusBar
 {
+    Q_OBJECT
+
 public:
     explicit StatusBar(QWidget *parent = nullptr);
     DISABLE_COPY_MOVE(StatusBar);
@@ -28,6 +30,8 @@ public:
     void clearLabels();
 
 protected:
+    void changeEvent(QEvent *event) override;
+    void retranslateUi();
     std::unique_ptr<QFrame> createVerticalLine();
 
 private:

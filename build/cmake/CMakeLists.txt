@@ -563,6 +563,12 @@ ADD_TESTS(tests_model
         ../../src/model/test/FileSystemSortFilterProxyModelTest.cpp
 )
 
+ADD_TESTS(tests_ui_statusbar
+        ../../src/ui/StatusBar.cpp
+        ../../src/ui/test/statusbar/main.cpp
+        ../../src/ui/test/statusbar/StatusBarTest.cpp
+)
+
 ADD_TESTS(tests_ui_support
         ../../src/util/misc.cpp
         ../../src/ui/support/RecentFileAction.cpp

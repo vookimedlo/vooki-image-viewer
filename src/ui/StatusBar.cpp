@@ -9,6 +9,7 @@ VookiImageViewer - a tool for showing images.
 ****************************************************************************/
 
 #include "StatusBar.h"
+#include <QEvent>
 
 StatusBar::StatusBar(QWidget *parent) : QStatusBar(parent)
 {
@@ -18,6 +19,19 @@ StatusBar::StatusBar(QWidget *parent) : QStatusBar(parent)
     addPermanentWidget(createVerticalLine().release());
     addPermanentWidget(&m_zoomLabel);
 
+    retranslateUi();
+}
+
+void StatusBar::changeEvent(QEvent *event)
+{
+    if (event != nullptr && event->type() == QEvent::LanguageChange)
+        retranslateUi();
+
+    QStatusBar::changeEvent(event);
+}
+
+void StatusBar::retranslateUi()
+{
     m_dimensionsLabel.setToolTip(tr("Image dimensions"));
     m_sizeLabel.setToolTip(tr("Image size"));
     m_zoomLabel.setToolTip(tr("Zoom"));

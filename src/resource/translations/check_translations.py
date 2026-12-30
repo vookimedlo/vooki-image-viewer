@@ -4,8 +4,7 @@
 Usage: check_translations.py [--lupdate <path to lupdate>]
 
 With --lupdate, strings added to the source code but missing in the translation
-files are reported as well. Unused strings are only warnings, because lupdate does
-not resolve the context of the strings used in static initializers.
+files are reported as well. Unused strings are only warnings.
 """
 
 import argparse

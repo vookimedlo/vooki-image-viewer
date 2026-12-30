@@ -1035,13 +1035,6 @@ Toolbar action tool tip</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../processing/MetadataExtractor.cpp" line="33"/>
-        <source> s</source>
-        <comment>Image Description</comment>
-        <extracomment>Units: Second</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../../processing/MetadataExtractor.cpp" line="42"/>
         <source>File name</source>
         <comment>Image Properties</comment>
