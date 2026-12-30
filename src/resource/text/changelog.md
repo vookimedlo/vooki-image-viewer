@@ -9,6 +9,7 @@
 - Build: Minimal macOS version set to 26.0 (the last two major versions are supported).
 - Components: Updated to the latest versions.
 - Image: The FF & TIM format support added.
+- Image: The frame around the image removed. \[[#20](https://github.com/vookimedlo/vooki-image-viewer/issues/20)\]
 --------------------------------------------------------------
 ## v2025.11.30
 - Core: Minor bug fixes.
