@@ -523,6 +523,30 @@ function(ADD_TEST_RESOURCE_DIRECTORY path directory)
     )
 endfunction()
 
+# Multi-config generators (e.g. Visual Studio) place executables in a per-config subdirectory,
+# whereas the test resources are generated one level above. The tests look them up next to the executable.
+function(DEPLOY_TEST_RESOURCES name)
+    get_property(IS_MULTI_CONFIG GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
+    if (APPLE OR NOT IS_MULTI_CONFIG)
+        return()
+    endif()
+
+    foreach(resource ${ARGN})
+        if (IS_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/${resource})
+            SET(COPY_COMMAND copy_directory)
+        else()
+            SET(COPY_COMMAND copy_if_different)
+        endif()
+        GET_FILENAME_COMPONENT(resource_name ${resource} NAME)
+        add_custom_command(
+                TARGET ${name} POST_BUILD
+                COMMAND ${CMAKE_COMMAND} -E ${COPY_COMMAND}
+                ${CMAKE_CURRENT_SOURCE_DIR}/${resource}
+                $<TARGET_FILE_DIR:${name}>/${resource_name}
+        )
+    endforeach()
+endfunction()
+
 ADD_TESTS(tests_transformation
         ../../src/processing/transformation/test/main.cpp
         ../../src/processing/transformation/test/ImageBorderTest.cpp
@@ -540,6 +564,10 @@ ADD_TESTS(tests_processing
         ../../src/processing/ImageLoader.cpp
         ../../src/processing/test/main.cpp
         ../../src/processing/test/ImageLoaderTest.cpp
+)
+DEPLOY_TEST_RESOURCES(tests_processing
+        ../../src/processing/test/resources/1.png
+        ../../src/processing/test/resources/animated_numbers.webp
 )
 
 ADD_TESTS(tests_util
@@ -562,6 +590,7 @@ ADD_TESTS(tests_model
         ../../src/model/test/ImageCatalogTest.cpp
         ../../src/model/test/FileSystemSortFilterProxyModelTest.cpp
 )
+DEPLOY_TEST_RESOURCES(tests_model ../../src/model/test/resource/model)
 
 ADD_TESTS(tests_ui_support
         ../../src/util/misc.cpp
