@@ -24,6 +24,8 @@ public:
     bool m_pickerReturnsValidColor {true};
     const QColor m_pickerValidColor {Qt::darkBlue};
 
+    mutable QUrl m_openedUrl;
+
     [[nodiscard]] QSettings &getDefaultSettings() override { return SettingsDialog::getDefaultSettings(); };
     [[nodiscard]] QSettings &getUserSettings() override { return SettingsDialog::getUserSettings(); };
 
@@ -32,4 +34,6 @@ protected:
     {
         return m_pickerReturnsValidColor ? m_pickerValidColor : QColor();
     }
+
+    void openUrl(const QUrl &url) const override { m_openedUrl = url; }
 };

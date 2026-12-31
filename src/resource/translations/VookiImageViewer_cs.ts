@@ -1199,6 +1199,11 @@ Toolbar action tool tip</extracomment>
         <translation>Spuštění v celoobrazovém režimu</translation>
     </message>
     <message>
+        <location filename="../../ui/forms/SettingsDialog.ui" line="55"/>
+        <source>Set as default application...</source>
+        <translation>Nastavit jako výchozí aplikaci...</translation>
+    </message>
+    <message>
         <location filename="../../ui/forms/SettingsDialog.ui" line="58"/>
         <source>Image</source>
         <translation>Obrázek</translation>

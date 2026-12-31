@@ -14,6 +14,7 @@ VookiImageViewer - a tool for showing images.
 #include "../ui/support/SettingsStrings.h"
 #include "support/SettingsShortcutsTableWidgetItem.h"
 #include <QColorDialog>
+#include <QDesktopServices>
 #include <QSignalBlocker>
 #include "../util/misc.h"
 
@@ -43,6 +44,10 @@ SettingsDialog::SettingsDialog(std::unique_ptr<QSettings> defaultSettings,
     Q_ASSERT(m_userSettings);
 
     m_uiSettingsDialog.setupUi(this);
+
+#ifndef Q_OS_WIN
+    m_uiSettingsDialog.pushButtonDefaultApplications->hide();
+#endif
 
     {
         QSignalBlocker signalBlocker(m_uiSettingsDialog.comboBoxLanguage);
@@ -74,6 +79,11 @@ void SettingsDialog::populateShortcuts(const QMenu *menu) const
 QColor SettingsDialog::getColorFromPicker(const QColor &initialColor) const
 {
     return QColorDialog::getColor(initialColor);
+}
+
+void SettingsDialog::openUrl(const QUrl &url) const
+{
+    QDesktopServices::openUrl(url);
 }
 
 void SettingsDialog::initializeUI(const QSettings * const settings)
@@ -126,6 +136,12 @@ void SettingsDialog::onButtonBoxButtonClicked(QAbstractButton *button)
 
     if (QDialogButtonBox::ButtonRole::ResetRole == m_uiSettingsDialog.buttonBox->buttonRole(button))
         onRestoreDefaultsTriggered();
+}
+
+void SettingsDialog::onDefaultApplicationsClicked()
+{
+    // The name has to match the value stored in HKLM\SOFTWARE\RegisteredApplications by the MSI package.
+    openUrl(QUrl("ms-settings:defaultapps?registeredAppMachine=VookiImageViewer"));
 }
 
 void SettingsDialog::onLanguageChanged(const int index)

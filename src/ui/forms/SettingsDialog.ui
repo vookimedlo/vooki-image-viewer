@@ -49,6 +49,13 @@
                 </property>
                </widget>
               </item>
+              <item>
+               <widget class="QPushButton" name="pushButtonDefaultApplications">
+                <property name="text">
+                 <string>Set as default application...</string>
+                </property>
+               </widget>
+              </item>
              </layout>
             </widget>
            </item>
@@ -459,6 +466,22 @@
     </hint>
    </hints>
   </connection>
+  <connection>
+   <sender>pushButtonDefaultApplications</sender>
+   <signal>clicked()</signal>
+   <receiver>SettingsDialog</receiver>
+   <slot>onDefaultApplicationsClicked()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>162</x>
+     <y>112</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>316</x>
+     <y>201</y>
+    </hint>
+   </hints>
+  </connection>
  </connections>
  <slots>
   <slot>onAccept()</slot>
@@ -467,5 +490,6 @@
   <slot>onToolButtonBackgroundColorClicked()</slot>
   <slot>onRejected()</slot>
   <slot>onLanguageChanged(int)</slot>
+  <slot>onDefaultApplicationsClicked()</slot>
  </slots>
 </ui>

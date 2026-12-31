@@ -15,6 +15,7 @@ VookiImageViewer - a tool for showing images.
 #include <QDialog>
 #include <QMenu>
 #include <QSettings>
+#include <QUrl>
 #include <memory>
 
 class SettingsDialog : public QDialog
@@ -31,11 +32,13 @@ public:
 
 protected:
     [[nodiscard]] virtual QColor getColorFromPicker(const QColor &initialColor) const;
+    virtual void openUrl(const QUrl &url) const;
     void initializeUI(const QSettings * settings);
 
 public slots:
     virtual void onAccept();
     virtual void onButtonBoxButtonClicked(QAbstractButton *button);
+    virtual void onDefaultApplicationsClicked();
     virtual void onLanguageChanged(int index);
     virtual void onRejected();
     virtual void onRestoreDefaultsTriggered();
