@@ -50,6 +50,14 @@ QString ImageCatalog::getCurrent() const
     return getCatalogItem(m_catalogIndex);
 }
 
+QString ImageCatalog::getCurrentEntry() const
+{
+    if (m_catalog.isEmpty())
+        return {};
+
+    return QDir(m_absoluteDir).filePath(m_catalog.at(m_catalogIndex));
+}
+
 QString ImageCatalog::getNext()
 {
     return getCatalogItem(++m_catalogIndex);
@@ -58,6 +66,17 @@ QString ImageCatalog::getNext()
 QString ImageCatalog::getPrevious()
 {
     return getCatalogItem(--m_catalogIndex);
+}
+
+void ImageCatalog::removeCurrent()
+{
+    if (m_catalog.isEmpty())
+        return;
+
+    // The next image takes the place of the removed one. The first image follows the last one.
+    const qsizetype index = m_catalogIndex;
+    m_catalog.removeAt(index);
+    m_catalogIndex.set(index < m_catalog.size() ? index : 0, m_catalog.size());
 }
 
 QString ImageCatalog::getCatalogItem(const RotatingIndex<QIntegerForSizeof<std::size_t>::Unsigned> &catalogIndex) const

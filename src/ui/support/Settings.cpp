@@ -45,6 +45,7 @@ void Settings::initializeSettings(QSettings * const defaultSettings)
     defaultSettings->setValue(SETTINGS_FULLSCREEN_HIDE_INFORMATION, true);
     defaultSettings->setValue(SETTINGS_IMAGE_REMEMBER_RECENT, true);
     defaultSettings->setValue(SETTINGS_IMAGE_FITIMAGETOWINDOW, false);
+    defaultSettings->setValue(SETTINGS_IMAGE_TRASH_CONFIRM, true);
     defaultSettings->setValue(SETTINGS_IMAGE_BORDER_DRAW, false);
     defaultSettings->setValue(SETTINGS_IMAGE_BORDER_COLOR, QColor(Qt::white));
     defaultSettings->setValue(SETTINGS_IMAGE_BACKGROUND_COLOR, QColor(Qt::black));

@@ -89,6 +89,16 @@
                </widget>
               </item>
               <item>
+               <widget class="QCheckBox" name="checkBoxImageConfirmTrash">
+                <property name="whatsThis">
+                 <string notr="true">viv/image/trash/confirm</string>
+                </property>
+                <property name="text">
+                 <string>Ask before moving an image to the trash</string>
+                </property>
+               </widget>
+              </item>
+              <item>
                <widget class="QCheckBox" name="checkBoxImageDrawBorder">
                 <property name="whatsThis">
                  <string notr="true">viv/image/border/draw</string>

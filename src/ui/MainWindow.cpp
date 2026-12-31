@@ -24,11 +24,13 @@ VookiImageViewer - a tool for showing images.
 #include "ui_AboutDialog.h"
 #include "ui_AboutSupportedFormatsDialog.h"
 #include <QAction>
+#include <QCheckBox>
 #include <QContextMenuEvent>
 #include <QFileSystemModel>
 #include <QImageReader>
 #include <QMenu>
 #include <QMessageBox>
+#include <QPushButton>
 #include <QStandardPaths>
 
 #if not QT_CONFIG(whatsthis)
@@ -60,6 +62,9 @@ MainWindow::MainWindow(QWidget *parent)
 #ifdef Q_OS_MACOS
     // The native macOS menubar cannot be hidden.
     m_ui.actionMenuBar->setVisible(false);
+
+    // The same shortcut is used by Finder, there is no Delete key on many keyboards.
+    m_ui.actionMoveToTrash->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_Backspace));
 #endif
 
     m_ui.dockInfoWidget->toggleViewAction()->setShortcut(QKeySequence(Qt::Key_E));
@@ -174,8 +179,41 @@ void MainWindow::contextMenuEvent(QContextMenuEvent *event)
     // Offer the same menu above the image, because it might be the only visible part of the window.
     QMenu * const popupMenu = createPopupMenu();
     popupMenu->setAttribute(Qt::WA_DeleteOnClose);
+    popupMenu->addSeparator();
+    popupMenu->addAction(m_ui.actionMoveToTrash);
     popupMenu->popup(event->globalPos());
     event->accept();
+}
+
+bool MainWindow::confirmMoveToTrash(const QString &filePath)
+{
+    const auto settings = Settings::userSettings();
+    const bool anotherFileSelected = isAnotherFileSelected();
+    if (!settings->value(SETTINGS_IMAGE_TRASH_CONFIRM).toBool() && !anotherFileSelected)
+        return true;
+
+    QMessageBox messageBox {this};
+    messageBox.setIcon(QMessageBox::Question);
+    messageBox.setWindowTitle(tr("Move to Trash"));
+    messageBox.setTextFormat(Qt::PlainText);
+    messageBox.setText(tr("Do you want to move this image to the trash?"));
+    messageBox.setInformativeText(QFileInfo(filePath).fileName());
+
+    auto * const moveButton = messageBox.addButton(tr("Move to Trash"), QMessageBox::AcceptRole);
+    auto * const cancelButton = messageBox.addButton(QMessageBox::Cancel);
+    messageBox.setDefaultButton(anotherFileSelected ? cancelButton : moveButton);
+
+    auto * const checkBox = new QCheckBox(tr("Do not ask again"), &messageBox);
+    messageBox.setCheckBox(checkBox);
+
+    messageBox.exec();
+    if (messageBox.clickedButton() != moveButton)
+        return false;
+
+    if (checkBox->isChecked())
+        settings->setValue(SETTINGS_IMAGE_TRASH_CONFIRM, false);
+
+    return true;
 }
 
 QMenu *MainWindow::createPopupMenu()
@@ -206,6 +244,13 @@ QString MainWindow::getRecentFile(const qsizetype item) const
     return {};
 }
 
+bool MainWindow::isAnotherFileSelected() const
+{
+    // The displayed image does not follow the selection until it is confirmed.
+    return m_ui.fileSystemTreeView->hasFocus()
+           && m_ui.fileSystemTreeView->currentIndex() != m_sortFileSystemModel->mapFromSource(m_fileSystemModel->index(m_catalog.getCurrent()));
+}
+
 void MainWindow::loadTranslators()
 {
     const auto settings = Settings::userSettings();
@@ -232,6 +277,9 @@ void MainWindow::propagateBorderSettings() const
 
 QString MainWindow::registerProcessedImage(const QString &filePath, const bool addToRecentFiles)
 {
+    m_ui.statusBar->clearLabels();
+    m_ui.actionMoveToTrash->setEnabled(m_catalog.getCatalogSize() > 0);
+
     if (filePath.isEmpty())
         return {};
 
@@ -266,6 +314,20 @@ QString MainWindow::registerProcessedImage(const QString &filePath, const bool a
     m_ui.fileSystemTreeView->setCurrentIndex(m_sortFileSystemModel->mapFromSource(m_fileSystemModel->index(m_catalog.getCurrent())));
     m_ui.statusBar->showMessage(filePath);
     return filePath;
+}
+
+void MainWindow::removeRecentFile(const QString &filePath) const
+{
+    // The first two actions are Clear History & Menu Separator
+    const auto actions = m_ui.menuRecentFiles->actions();
+    for (qsizetype i = 2; i < actions.size(); ++i)
+    {
+        if (actions.at(i)->text() == filePath)
+        {
+            m_ui.menuRecentFiles->removeAction(actions.at(i));
+            actions.at(i)->deleteLater();
+        }
+    }
 }
 
 void MainWindow::restoreRecentFiles()
@@ -458,6 +520,43 @@ void MainWindow::onFullScreenToggled([[maybe_unused]] bool toggled)
 void MainWindow::onMenuBarToggled(const bool toggled) const
 {
     toggled ? m_ui.menuBar->show() : m_ui.menuBar->hide();
+}
+
+void MainWindow::onMoveToTrashTriggered()
+{
+    // Get the link itself, not the file it refers to.
+    const QString filePath = m_catalog.getCurrentEntry();
+    if (filePath.isEmpty() || !confirmMoveToTrash(filePath))
+        return;
+
+    // Another image could be opened by the system while the confirmation was displayed.
+    if (filePath != m_catalog.getCurrentEntry())
+        return;
+
+    const QString imagePath = m_catalog.getCurrent();
+    m_ui.imageAreaWidget->releaseImageFile();
+
+    QFile::moveToTrash(filePath);
+
+    // Only the state of the disk matters. The file might be already deleted by another program.
+    if (const QFileInfo fileInfo(filePath); fileInfo.exists() || fileInfo.isSymLink() || !fileInfo.dir().exists())
+    {
+        showImage(false);
+
+        QMessageBox messageBox {QMessageBox::Warning, tr("Move to Trash"), tr("The image could not be moved to the trash."), QMessageBox::Ok, this};
+        messageBox.setTextFormat(Qt::PlainText);
+        messageBox.setInformativeText(QFileInfo(filePath).fileName());
+        messageBox.exec();
+        return;
+    }
+
+    if (!QFileInfo::exists(imagePath))
+        removeRecentFile(imagePath);
+
+    m_catalog.removeCurrent();
+    if (m_catalog.getCatalogSize() == 0)
+        m_ui.imageAreaWidget->clearImage();
+    showImage(true);
 }
 
 void MainWindow::onNextImageTriggered()

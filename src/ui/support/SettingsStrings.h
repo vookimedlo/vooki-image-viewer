@@ -20,6 +20,7 @@ VookiImageViewer - a tool for showing images.
     ITEM(SETTINGS_FULLSCREEN_HIDE_INFORMATION, "viv/fullscreen/hide/information") \
     ITEM(SETTINGS_IMAGE_REMEMBER_RECENT, "viv/image/remember/recent") \
     ITEM(SETTINGS_IMAGE_FITIMAGETOWINDOW, "viv/image/fitimagetowindow") \
+    ITEM(SETTINGS_IMAGE_TRASH_CONFIRM, "viv/image/trash/confirm") \
     ITEM(SETTINGS_IMAGE_BORDER_DRAW, "viv/image/border/draw") \
     ITEM(SETTINGS_IMAGE_BORDER_COLOR, "viv/image/border/color") \
     ITEM(SETTINGS_IMAGE_BACKGROUND_COLOR, "viv/image/background/color") \

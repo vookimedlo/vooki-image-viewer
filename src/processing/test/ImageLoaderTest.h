@@ -31,4 +31,5 @@ private slots:
     void open() const;
     void getImageNotAnimated() const;
     void getImageAnimated() const;
+    void release() const;
 };

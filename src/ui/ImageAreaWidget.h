@@ -41,6 +41,8 @@ public:
     void setBackgroundColor(const QColor &color);
     void drawBorder(bool draw, const QColor &color = QColor(Qt::white));
     QCoro::Task<bool> showImage(const QString &fileName);
+    void clearImage();
+    void releaseImageFile();
     void repaintWithTransformations();
 
 signals:
@@ -85,6 +87,7 @@ protected:
     QCoro::Task<void> extractMetadata(const QString &fileName);
 
 private:
+    QString m_fileName {};
     QImage m_originalImage {};
     QImage m_finalImage {};
     QPoint m_mouseMoveLast {};

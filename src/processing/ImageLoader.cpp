@@ -30,6 +30,13 @@ bool ImageLoader::loadImage(const QString &fileName)
     return false;
 }
 
+void ImageLoader::release()
+{
+    // The reader keeps the file opened.
+    m_reader.setDevice(nullptr);
+    m_originalImage = QImage();
+}
+
 const QImage &ImageLoader::getImage()
 {
     if (m_originalImage.isNull())
@@ -56,7 +63,8 @@ const QImage &ImageLoader::getNextImage()
 
 bool ImageLoader::isAnimated() const
 {
-    return imageCount() != 0;
+    // A negative value is returned when there is no readable image.
+    return imageCount() > 0;
 }
 
 int ImageLoader::imageCount() const

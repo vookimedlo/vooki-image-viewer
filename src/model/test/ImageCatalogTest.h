@@ -47,4 +47,7 @@ private slots:
     void initializationWithExistingDir() const;
     void initializationWithExistingDirExtBFiltered() const;
     void initializationWithExistingFileExtBFiltered() const;
+    void getCurrentEntry() const;
+    void removeCurrent() const;
+    void removeCurrentWithoutInitialization() const;
 };
