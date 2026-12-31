@@ -13,24 +13,49 @@ VookiImageViewer - a tool for showing images.
 #include <QtConcurrent>
 #include <qcorofuture.h>
 
-std::vector<QString> MetadataExtractor::m_orientationDescriptions{ "", // EXIF does not use the 0 for the orientation encoding
-                                                                   tr("0°", "Image Description"),
-                                                                   tr("0°, mirrored", "Image Description"),
-                                                                   tr("180°", "Image Description"),
-                                                                   tr("180°, mirrored", "Image Description"),
-                                                                   tr("90°", "Image Description"),
-                                                                   tr("90°, mirrored", "Image Description"),
-                                                                   tr("270°", "Image Description"),
-                                                                   tr("270°, mirrored", "Image Description") };
+// Describes how the stored image is shown: mirrored horizontally at first, then rotated clockwise
+QString MetadataExtractor::orientationDescription(const int64_t orientation)
+{
+    switch (orientation)
+    {
+        case 1:
+            return tr("0°", "Image Description");
+        case 2:
+            return tr("0°, mirrored", "Image Description");
+        case 3:
+            return tr("180°", "Image Description");
+        case 4:
+            return tr("180°, mirrored", "Image Description");
+        case 5:
+            return tr("270°, mirrored", "Image Description");
+        case 6:
+            return tr("90°", "Image Description");
+        case 7:
+            return tr("90°, mirrored", "Image Description");
+        case 8:
+            return tr("270°", "Image Description");
+        default: // EXIF does not use the 0 for the orientation encoding
+            return {};
+    }
+}
 
-//: Units: Byte
-const QString MetadataExtractor::m_unitByte{ tr(" B", "Image Description") };
-//: Units: Meter
-const QString MetadataExtractor::m_unitMeter{ tr(" m", "Image Description") };
-//: Units: Pixel
-const QString MetadataExtractor::m_unitPixel{ tr(" px", "Image Description") };
-//: Units: Second
-const QString MetadataExtractor::m_unitSecond{ tr(" s", "Image Description") };
+QString MetadataExtractor::unitByte()
+{
+    //: Units: Byte
+    return tr(" B", "Image Description");
+}
+
+QString MetadataExtractor::unitMeter()
+{
+    //: Units: Meter
+    return tr(" m", "Image Description");
+}
+
+QString MetadataExtractor::unitPixel()
+{
+    //: Units: Pixel
+    return tr(" px", "Image Description");
+}
 
 QCoro::Task<void> MetadataExtractor::extract(const QString &filename, const int width, const int height)
 {
@@ -40,9 +65,9 @@ QCoro::Task<void> MetadataExtractor::extract(const QString &filename, const int 
 
     const QFileInfo fileInfo(filename);
     InformationMap information{ std::make_pair(tr("File name", "Image Properties"), fileInfo.fileName()) };
-    addInformation(tr("Size", "Image Properties"), fileInfo.size(), information, MetadataExtractor::m_unitByte);
-    addInformation(tr("Width", "Image Properties"), width, information, MetadataExtractor::m_unitPixel);
-    addInformation(tr("Height", "Image Properties"), height, information, MetadataExtractor::m_unitPixel);
+    addInformation(tr("Size", "Image Properties"), fileInfo.size(), information, unitByte());
+    addInformation(tr("Width", "Image Properties"), width, information, unitPixel());
+    addInformation(tr("Height", "Image Properties"), height, information, unitPixel());
 
     emit imageSizeParsed(fileInfo.size());
     emit imageDimensionsParsed(width, height);
@@ -138,7 +163,7 @@ void MetadataExtractor::extractGPSInformation(const Exiv2::ExifData &exifData, I
     addInformation<GPSAltitude>("",
                                               exifData.findKey(Exiv2::ExifKey(GPS_ALTITUDE_TAG)),
                                               information,
-                                              MetadataExtractor::m_unitMeter);
+                                              unitMeter());
 
     addInformation<GPSAltitudeRef>(tr("GPS Altitude", "Image Properties"),
                                                  exifData.findKey(Exiv2::ExifKey(GPS_ALTITUDE_REF_TAG)),

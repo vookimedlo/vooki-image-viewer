@@ -28,9 +28,9 @@ The main goal is to have a free-of-charge cross-platform viewer with a simple de
 
 
 ---
-**Looking for translators**
+**Localization**
 
-🗒 If you are a native speaker of the non-US-English language and would like to help localize this application, please, see this [guideline][7] on how to join [the localization team][8].
+🗒 The application is available in 21 languages besides US English. If you find a wrong or unnatural translation, please, open an [issue][7] or send a pull request with the corrected [translation file](src/resource/translations).
 
 ---
 
@@ -234,5 +234,4 @@ Homepage: [https://vookiimageviewer.cz/][4]
 [4]: https://vookiimageviewer.cz/
 [5]: https://github.com/vookimedlo/vooki-image-viewer/releases/latest
 [6]: https://cloudsmith.io/
-[7]: https://github.com/vookimedlo/vooki-image-viewer/wiki/Localization
-[8]: https://explore.transifex.com/michal-duda/vookiimageviewer/
+[7]: https://github.com/vookimedlo/vooki-image-viewer/issues/new

@@ -76,10 +76,8 @@ protected:
                     qDebug() << "EXIF - " << name << ": " << toLong(value->getValue());
                     break;
                 case ExivProcessing::Orientation:
-                    if (toLong(value->getValue()) == 0 || toLong(value->getValue()) >= static_cast<long>(m_orientationDescriptions.size()))
-                        return;
-
-                    addInformation(name, m_orientationDescriptions[toLong(value->getValue())], information);
+                    // An unknown orientation has an empty description, which is not added
+                    addInformation(name, orientationDescription(toLong(value->getValue())), information);
                     qDebug() << "EXIF - " << name << ": " << value->getValue()->toString().c_str();
                     break;
                 case ExivProcessing::Flash:
@@ -122,6 +120,12 @@ protected:
     void extractCameraInformation(const Exiv2::ExifData &exifData, InformationMap &information);
 
 private:
+    // These texts must not be static data, because they would be created before the translations are loaded
+    [[nodiscard]] static QString orientationDescription(int64_t orientation);
+    [[nodiscard]] static QString unitByte();
+    [[nodiscard]] static QString unitMeter();
+    [[nodiscard]] static QString unitPixel();
+
     static void logAllExifTags(const Exiv2::ExifData &exifData);
     [[nodiscard]] static int64_t toLong(std::unique_ptr<Exiv2::Value> value)
     {
@@ -150,11 +154,6 @@ private:
     QString m_gpsAltitude;
 
     std::unique_ptr<Exiv2::Image> m_exivImage;
-    static std::vector<QString> m_orientationDescriptions;
-    static const QString m_unitByte;
-    static const QString m_unitMeter;
-    static const QString m_unitPixel;
-    static const QString m_unitSecond;
 };
 
 template <>

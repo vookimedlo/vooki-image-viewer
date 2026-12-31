@@ -82,11 +82,6 @@
         <source>KDE KImageFormats</source>
         <translation>KDE KImageFormats</translation>
     </message>
-    <message>
-        <location filename="../../ui/forms/AboutComponentsDialog.ui" line="69"/>
-        <source>KDMacTouchBar</source>
-        <translation>KDMacTouchBar</translation>
-    </message>
 </context>
 <context>
     <name>AboutSupportedFormatsDialog</name>
@@ -485,6 +480,36 @@
         <location filename="../../ui/forms/AboutSupportedFormatsDialog.ui" line="625"/>
         <source>High Efficiency Image File Format</source>
         <translation>High Efficiency Image File Format</translation>
+    </message>
+    <message>
+        <location filename="../../ui/forms/AboutSupportedFormatsDialog.ui" line="685"/>
+        <source>SCT</source>
+        <translation>SCT</translation>
+    </message>
+    <message>
+        <location filename="../../ui/forms/AboutSupportedFormatsDialog.ui" line="690"/>
+        <source>Scitex Continuous Tone Format</source>
+        <translation>Scitex Continuous Tone Format</translation>
+    </message>
+    <message>
+        <location filename="../../ui/forms/AboutSupportedFormatsDialog.ui" line="695"/>
+        <source>FF</source>
+        <translation>FF</translation>
+    </message>
+    <message>
+        <location filename="../../ui/forms/AboutSupportedFormatsDialog.ui" line="700"/>
+        <source>Farbfeld</source>
+        <translation>Farbfeld</translation>
+    </message>
+    <message>
+        <location filename="../../ui/forms/AboutSupportedFormatsDialog.ui" line="705"/>
+        <source>TIM</source>
+        <translation>TIM</translation>
+    </message>
+    <message>
+        <location filename="../../ui/forms/AboutSupportedFormatsDialog.ui" line="710"/>
+        <source>PlayStation Graphics</source>
+        <translation>PlayStation Graphics</translation>
     </message>
 </context>
 <context>
@@ -1008,13 +1033,6 @@ Toolbar action tool tip</extracomment>
         <translation> px</translation>
     </message>
     <message>
-        <location filename="../../processing/MetadataExtractor.cpp" line="33"/>
-        <source> s</source>
-        <comment>Image Description</comment>
-        <extracomment>Units: Second</extracomment>
-        <translation> s</translation>
-    </message>
-    <message>
         <location filename="../../processing/MetadataExtractor.cpp" line="42"/>
         <source>File name</source>
         <comment>Image Properties</comment>
@@ -1332,6 +1350,46 @@ Toolbar action tool tip</extracomment>
         <source>Release Notes</source>
         <extracomment>Title: Window</extracomment>
         <translation>Poznámky k vydání</translation>
+    </message>
+</context>
+<context>
+    <name>File size - Units: byte</name>
+    <message>
+        <location filename="../../util/ByteSize.h" line="35"/>
+        <source>B</source>
+        <translation>B</translation>
+    </message>
+</context>
+<context>
+    <name>File size - Units: kilobyte</name>
+    <message>
+        <location filename="../../util/ByteSize.h" line="36"/>
+        <source>kB</source>
+        <translation>kB</translation>
+    </message>
+</context>
+<context>
+    <name>File size - Units: megabyte</name>
+    <message>
+        <location filename="../../util/ByteSize.h" line="37"/>
+        <source>MB</source>
+        <translation>MB</translation>
+    </message>
+</context>
+<context>
+    <name>File size - Units: gigabyte</name>
+    <message>
+        <location filename="../../util/ByteSize.h" line="38"/>
+        <source>GB</source>
+        <translation>GB</translation>
+    </message>
+</context>
+<context>
+    <name>File size - Units: terabyte</name>
+    <message>
+        <location filename="../../util/ByteSize.h" line="39"/>
+        <source>TB</source>
+        <translation>TB</translation>
     </message>
 </context>
 </TS>

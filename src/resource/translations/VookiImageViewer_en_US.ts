@@ -84,11 +84,6 @@
         <source>KDE KImageFormats</source>
         <translation type="unfinished"></translation>
     </message>
-    <message>
-        <location filename="../../ui/forms/AboutComponentsDialog.ui" line="69"/>
-        <source>KDMacTouchBar</source>
-        <translation type="unfinished"></translation>
-    </message>
 </context>
 <context>
     <name>AboutSupportedFormatsDialog</name>
@@ -486,6 +481,36 @@
     <message>
         <location filename="../../ui/forms/AboutSupportedFormatsDialog.ui" line="625"/>
         <source>High Efficiency Image File Format</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/forms/AboutSupportedFormatsDialog.ui" line="685"/>
+        <source>SCT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/forms/AboutSupportedFormatsDialog.ui" line="690"/>
+        <source>Scitex Continuous Tone Format</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/forms/AboutSupportedFormatsDialog.ui" line="695"/>
+        <source>FF</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/forms/AboutSupportedFormatsDialog.ui" line="700"/>
+        <source>Farbfeld</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/forms/AboutSupportedFormatsDialog.ui" line="705"/>
+        <source>TIM</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/forms/AboutSupportedFormatsDialog.ui" line="710"/>
+        <source>PlayStation Graphics</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1010,13 +1035,6 @@ Toolbar action tool tip</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../processing/MetadataExtractor.cpp" line="33"/>
-        <source> s</source>
-        <comment>Image Description</comment>
-        <extracomment>Units: Second</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../../processing/MetadataExtractor.cpp" line="42"/>
         <source>File name</source>
         <comment>Image Properties</comment>
@@ -1201,6 +1219,11 @@ Toolbar action tool tip</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../../ui/forms/SettingsDialog.ui" line="55"/>
+        <source>Set as default application...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../../ui/forms/SettingsDialog.ui" line="58"/>
         <source>Image</source>
         <translation type="unfinished"></translation>
@@ -1328,6 +1351,46 @@ Toolbar action tool tip</extracomment>
         <location filename="../../ui/forms/ReleaseNotesDialog.ui" line="44"/>
         <source>Release Notes</source>
         <extracomment>Title: Window</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>File size - Units: byte</name>
+    <message>
+        <location filename="../../util/ByteSize.h" line="35"/>
+        <source>B</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>File size - Units: kilobyte</name>
+    <message>
+        <location filename="../../util/ByteSize.h" line="36"/>
+        <source>kB</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>File size - Units: megabyte</name>
+    <message>
+        <location filename="../../util/ByteSize.h" line="37"/>
+        <source>MB</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>File size - Units: gigabyte</name>
+    <message>
+        <location filename="../../util/ByteSize.h" line="38"/>
+        <source>GB</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>File size - Units: terabyte</name>
+    <message>
+        <location filename="../../util/ByteSize.h" line="39"/>
+        <source>TB</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
