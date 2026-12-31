@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Checks that all translations are complete and consistent.
 
-Usage: check_translations.py [--lupdate <path to lupdate>]
+Usage: check_translations.py [--lupdate]
 
 With --lupdate, strings added to the source code but missing in the translation
-files are reported as well. Unused strings are only warnings.
+files are reported as well. Unused strings are only warnings. The lupdate tool
+has to be in PATH.
 """
 
 import argparse
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -57,7 +59,10 @@ def check_message(source, kind, text):
     return None
 
 
-def strings_from_sources(lupdate):
+def strings_from_sources():
+    lupdate = shutil.which("lupdate")
+    if lupdate is None:
+        sys.exit("error: lupdate was not found in PATH")
     with tempfile.TemporaryDirectory() as directory:
         output = Path(directory) / "current.ts"
         subprocess.run([lupdate, "-silent", "-recursive", str(SOURCES), "-ts", str(output)], check=True)
@@ -66,7 +71,7 @@ def strings_from_sources(lupdate):
 
 def main():
     parser = argparse.ArgumentParser(description="Checks the translations.")
-    parser.add_argument("--lupdate", help="path to the lupdate tool")
+    parser.add_argument("--lupdate", action="store_true", help="check the source code by lupdate from PATH")
     arguments = parser.parse_args()
 
     reference = set(load(TRANSLATIONS / f"{PREFIX}{SOURCE_LANGUAGE}.ts"))
@@ -74,7 +79,7 @@ def main():
     errors = []
 
     if arguments.lupdate:
-        used = strings_from_sources(arguments.lupdate)
+        used = strings_from_sources()
         expected |= used
         for key in sorted(reference - used):
             print(f"warning: [{key[0]}] '{key[1]}': not found in the source code")
