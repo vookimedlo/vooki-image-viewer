@@ -125,6 +125,16 @@ impl Host {
         self.settle();
     }
 
+    /// Výchozí zkratkou, na macOS je jiná.
+    fn open_preferences(&mut self) {
+        if cfg!(target_os = "macos") {
+            self.chord(Key::Comma, Modifiers::COMMAND);
+        } else {
+            self.text("p");
+        }
+        assert!(self.app.prefs.open);
+    }
+
     fn move_to(&mut self, at: Pos2) {
         self.frame(vec![Event::PointerMoved(at)]);
         self.frame(Vec::new());
@@ -374,7 +384,7 @@ fn error_replaces_the_picture() {
 fn preferences_can_be_searched() {
     let dir = samples();
     let mut host = start(dir.path());
-    host.text("p");
+    host.open_preferences();
     host.text("pozadí");
     assert_eq!(host.app.prefs.filter, "pozadí");
     assert!(host.find("Barva pozadí").is_some());
@@ -454,7 +464,7 @@ fn settings_survive_a_restart() {
 fn preferences_apply_at_once_and_cancel_reverts() {
     let dir = samples();
     let mut host = start(dir.path());
-    host.text("p");
+    host.open_preferences();
     assert_eq!(host.app.prefs.filter, "", "zkratka nepatří do hledání");
     // Stejně se jmenuje i nabídka v titulku, ta leží nad stránkami předvoleb.
     let pages = host.find_all("Obrázek").into_iter();
@@ -465,7 +475,7 @@ fn preferences_apply_at_once_and_cancel_reverts() {
     host.click_on("Zrušit");
     assert!(!host.app.prefs.open && !host.app.view.is_fit());
 
-    host.text("p");
+    host.open_preferences();
     host.click_on("Přizpůsobit obrázky oknu");
     host.click_on("OK");
     assert!(!host.app.prefs.open && host.app.view.is_fit());
@@ -475,7 +485,7 @@ fn preferences_apply_at_once_and_cancel_reverts() {
 fn shortcut_can_be_recorded_and_taken_over() {
     let dir = samples();
     let mut host = start(dir.path());
-    host.text("p");
+    host.open_preferences();
     host.click_on("Zkratky");
     host.click_on("Otevřít soubor: O");
     assert_eq!(host.app.recording, Some(Action::OpenFile));
@@ -628,7 +638,7 @@ fn snapshots() {
     host.click_on("Podporované formáty");
     host.save(&out.join("formaty.png"));
     host.key(Key::Escape);
-    host.text("p");
+    host.open_preferences();
     for page in ["Obecné", "Obrázek", "Panely", "Zkratky"] {
         // Stejně se jmenuje i nabídka, stránku proto určuje pořadí.
         host.app.prefs.section = ["Obecné", "Obrázek", "Panely", "Zkratky"]
