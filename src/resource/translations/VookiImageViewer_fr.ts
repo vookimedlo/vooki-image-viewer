@@ -751,6 +751,25 @@
         <translation>Afficher/masquer la barre de menus</translation>
     </message>
     <message>
+        <source>Move to Trash</source>
+        <extracomment>Menu item: &quot;File-&gt;Move to Trash&quot;
+----------
+Toolbar action tool tip</extracomment>
+        <translation>Mettre à la corbeille</translation>
+    </message>
+    <message>
+        <source>Do you want to move this image to the trash?</source>
+        <translation>Voulez-vous mettre cette image à la corbeille ?</translation>
+    </message>
+    <message>
+        <source>Do not ask again</source>
+        <translation>Ne plus demander</translation>
+    </message>
+    <message>
+        <source>The image could not be moved to the trash.</source>
+        <translation>L’image n’a pas pu être mise à la corbeille.</translation>
+    </message>
+    <message>
         <location filename="../../ui/forms/MainWindow.ui" line="521"/>
         <source>StatusBar</source>
         <extracomment>Menu item: &quot;Window-&gt;Show-&gt;StatusBar&quot;</extracomment>
@@ -1279,6 +1298,10 @@ Toolbar action tool tip</extracomment>
     <message>
         <source>Hide menubar</source>
         <translation>Masquer la barre de menus</translation>
+    </message>
+    <message>
+        <source>Ask before moving an image to the trash</source>
+        <translation>Demander avant de mettre une image à la corbeille</translation>
     </message>
     <message>
         <location filename="../../ui/forms/SettingsDialog.ui" line="183"/>

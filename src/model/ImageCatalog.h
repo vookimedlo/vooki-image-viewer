@@ -27,8 +27,11 @@ public:
 
     [[nodiscard]] qsizetype getCatalogSize() const;
     [[nodiscard]] QString getCurrent() const;
+    // Unlike the other getters, a symbolic link is not replaced by its target.
+    [[nodiscard]] QString getCurrentEntry() const;
     QString getNext();
     QString getPrevious();
+    void removeCurrent();
 
 protected:
     [[nodiscard]] QString getCatalogItem(const RotatingIndex<QIntegerForSizeof<std::size_t>::Unsigned> &catalogIndex) const;

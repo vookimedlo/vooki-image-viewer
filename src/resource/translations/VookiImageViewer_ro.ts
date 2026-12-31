@@ -751,6 +751,25 @@
         <translation>Afișează/ascunde bara de meniu</translation>
     </message>
     <message>
+        <source>Move to Trash</source>
+        <extracomment>Menu item: &quot;File-&gt;Move to Trash&quot;
+----------
+Toolbar action tool tip</extracomment>
+        <translation>Mută la coșul de gunoi</translation>
+    </message>
+    <message>
+        <source>Do you want to move this image to the trash?</source>
+        <translation>Doriți să mutați această imagine la coșul de gunoi?</translation>
+    </message>
+    <message>
+        <source>Do not ask again</source>
+        <translation>Nu mai întreba</translation>
+    </message>
+    <message>
+        <source>The image could not be moved to the trash.</source>
+        <translation>Imaginea nu a putut fi mutată la coșul de gunoi.</translation>
+    </message>
+    <message>
         <location filename="../../ui/forms/MainWindow.ui" line="521"/>
         <source>StatusBar</source>
         <extracomment>Menu item: &quot;Window-&gt;Show-&gt;StatusBar&quot;</extracomment>
@@ -1279,6 +1298,10 @@ Toolbar action tool tip</extracomment>
     <message>
         <source>Hide menubar</source>
         <translation>Ascunde bara de meniu</translation>
+    </message>
+    <message>
+        <source>Ask before moving an image to the trash</source>
+        <translation>Întreabă înainte de a muta o imagine la coșul de gunoi</translation>
     </message>
     <message>
         <location filename="../../ui/forms/SettingsDialog.ui" line="183"/>

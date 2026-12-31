@@ -751,6 +751,25 @@
         <translation>Menüleiste ein-/ausblenden</translation>
     </message>
     <message>
+        <source>Move to Trash</source>
+        <extracomment>Menu item: &quot;File-&gt;Move to Trash&quot;
+----------
+Toolbar action tool tip</extracomment>
+        <translation>In den Papierkorb verschieben</translation>
+    </message>
+    <message>
+        <source>Do you want to move this image to the trash?</source>
+        <translation>Möchten Sie dieses Bild in den Papierkorb verschieben?</translation>
+    </message>
+    <message>
+        <source>Do not ask again</source>
+        <translation>Nicht erneut fragen</translation>
+    </message>
+    <message>
+        <source>The image could not be moved to the trash.</source>
+        <translation>Das Bild konnte nicht in den Papierkorb verschoben werden.</translation>
+    </message>
+    <message>
         <location filename="../../ui/forms/MainWindow.ui" line="521"/>
         <source>StatusBar</source>
         <extracomment>Menu item: &quot;Window-&gt;Show-&gt;StatusBar&quot;</extracomment>
@@ -1279,6 +1298,10 @@ Toolbar action tool tip</extracomment>
     <message>
         <source>Hide menubar</source>
         <translation>Menüleiste ausblenden</translation>
+    </message>
+    <message>
+        <source>Ask before moving an image to the trash</source>
+        <translation>Vor dem Verschieben eines Bildes in den Papierkorb nachfragen</translation>
     </message>
     <message>
         <location filename="../../ui/forms/SettingsDialog.ui" line="183"/>

@@ -39,6 +39,7 @@ SettingsDialog::SettingsDialog(std::unique_ptr<QSettings> defaultSettings,
                                             &m_uiSettingsDialog.checkBoxFullscreenHideInformation,
                                             &m_uiSettingsDialog.checkBoxRememberRecentImages,
                                             &m_uiSettingsDialog.checkBoxImageFitToWindow,
+                                            &m_uiSettingsDialog.checkBoxImageConfirmTrash,
                                             &m_uiSettingsDialog.checkBoxImageDrawBorder,
                                         }
 {

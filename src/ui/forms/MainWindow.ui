@@ -67,6 +67,8 @@
      <addaction name="separator"/>
     </widget>
     <addaction name="menuRecentFiles"/>
+    <addaction name="actionMoveToTrash"/>
+    <addaction name="separator"/>
     <addaction name="actionSettings"/>
     <addaction name="separator"/>
     <addaction name="actionQuit"/>
@@ -795,6 +797,32 @@
     <enum>QAction::NoRole</enum>
    </property>
   </action>
+  <action name="actionMoveToTrash">
+   <property name="enabled">
+    <bool>false</bool>
+   </property>
+   <property name="text">
+    <string extracomment="Menu item: &quot;File-&gt;Move to Trash&quot;">Move to Trash</string>
+   </property>
+   <property name="toolTip">
+    <string extracomment="Toolbar action tool tip">Move to Trash</string>
+   </property>
+   <property name="whatsThis">
+    <string notr="true">viv/shortcut/file/trash</string>
+   </property>
+   <property name="shortcut">
+    <string notr="true">Del</string>
+   </property>
+   <property name="shortcutContext">
+    <enum>Qt::ApplicationShortcut</enum>
+   </property>
+   <property name="autoRepeat">
+    <bool>false</bool>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::NoRole</enum>
+   </property>
+  </action>
   <action name="actionClearHistory">
    <property name="text">
     <string extracomment="Menu item: &quot;File-&gt;Recent Files-&gt;Clear History&quot;">Clear History</string>
@@ -1152,6 +1180,22 @@
    <signal>triggered()</signal>
    <receiver>MainWindow</receiver>
    <slot>onPreviousImageTriggered()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>-1</x>
+     <y>-1</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>374</x>
+     <y>267</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>actionMoveToTrash</sender>
+   <signal>triggered()</signal>
+   <receiver>MainWindow</receiver>
+   <slot>onMoveToTrashTriggered()</slot>
    <hints>
     <hint type="sourcelabel">
      <x>-1</x>
@@ -1527,6 +1571,7 @@
   <slot>onStatusBarToggled(bool)</slot>
   <slot>onOriginalSizeTriggered()</slot>
   <slot>onPreviousImageTriggered()</slot>
+  <slot>onMoveToTrashTriggered()</slot>
   <slot>onNextImageTriggered()</slot>
   <slot>onAboutQtTriggered()</slot>
   <slot>onAboutTriggered()</slot>

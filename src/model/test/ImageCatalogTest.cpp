@@ -10,6 +10,7 @@ VookiImageViewer - a tool for showing images.
 
 #include "ImageCatalogTest.h"
 
+#include <QTemporaryDir>
 #include <ranges>
 #include "../ImageCatalog.h"
 #include "../../util/array.h"
@@ -158,4 +159,75 @@ void ImageCatalogTest::initializationWithExistingFileExtBFiltered() const
         imageCatalog.getPrevious();
         QCOMPARE(imageCatalog.getCurrent(), expectedFile);
     }
+}
+
+void ImageCatalogTest::getCurrentEntry() const
+{
+    const QTemporaryDir directory;
+    QVERIFY(directory.isValid());
+    const QDir root(QDir(directory.path()).canonicalPath());
+    QVERIFY(root.mkdir("target"));
+    QVERIFY(root.mkdir("images"));
+    QVERIFY(QFile::copy(makeAbsolutePath(m_singleFilePath), root.filePath("target/file.ext")));
+
+    ImageCatalog imageCatalog {{"*.ext"}};
+    QCOMPARE(imageCatalog.getCurrentEntry(), QString{});
+
+    imageCatalog.initialize(QDir(root.filePath("target")));
+    QCOMPARE(imageCatalog.getCurrentEntry(), root.filePath("target/file.ext"));
+    QCOMPARE(imageCatalog.getCurrentEntry(), imageCatalog.getCurrent());
+
+#ifndef Q_OS_WIN // The QFile::link() creates a shortcut there
+    QVERIFY(QFile::link(root.filePath("target/file.ext"), root.filePath("images/link.ext")));
+    imageCatalog.initialize(QDir(root.filePath("images")));
+    QCOMPARE(imageCatalog.getCurrentEntry(), root.filePath("images/link.ext"));
+    QCOMPARE(imageCatalog.getCurrent(), root.filePath("target/file.ext"));
+#endif
+}
+
+void ImageCatalogTest::removeCurrent() const
+{
+    ImageCatalog imageCatalog {{"*.a_ext"}};
+    imageCatalog.initialize(QDir(makeAbsolutePath(m_multipleFilesDirPath)));
+
+    // Sorted by a name
+    const auto first {makeAbsolutePath(m_multipleFilesExtA[0])};
+    const auto fourth {makeAbsolutePath(m_multipleFilesExtA[2])};
+    const auto third {makeAbsolutePath(m_multipleFilesExtA[1])};
+    QCOMPARE(imageCatalog.getCatalogSize(), 3);
+    QCOMPARE(imageCatalog.getCurrent(), first);
+
+    // The next image is used
+    QCOMPARE(imageCatalog.getNext(), fourth);
+    imageCatalog.removeCurrent();
+    QCOMPARE(imageCatalog.getCatalogSize(), 2);
+    QCOMPARE(imageCatalog.getCurrent(), third);
+    QCOMPARE(imageCatalog.getNext(), first);
+    QCOMPARE(imageCatalog.getPrevious(), third);
+
+    // There is no next image, continue from the beginning
+    imageCatalog.removeCurrent();
+    QCOMPARE(imageCatalog.getCatalogSize(), 1);
+    QCOMPARE(imageCatalog.getCurrent(), first);
+    QCOMPARE(imageCatalog.getNext(), first);
+
+    imageCatalog.removeCurrent();
+    QCOMPARE(imageCatalog.getCatalogSize(), 0);
+    QCOMPARE(imageCatalog.getCurrent(), QString{});
+    QCOMPARE(imageCatalog.getCurrentEntry(), QString{});
+    QCOMPARE(imageCatalog.getNext(), QString{});
+    QCOMPARE(imageCatalog.getPrevious(), QString{});
+
+    // The files themselves are not touched and the catalog can be used again
+    imageCatalog.initialize(QDir(makeAbsolutePath(m_multipleFilesDirPath)));
+    QCOMPARE(imageCatalog.getCatalogSize(), 3);
+    QCOMPARE(imageCatalog.getCurrent(), first);
+}
+
+void ImageCatalogTest::removeCurrentWithoutInitialization() const
+{
+    ImageCatalog imageCatalog {QStringList {}};
+    imageCatalog.removeCurrent();
+    QCOMPARE(imageCatalog.getCatalogSize(), 0);
+    QCOMPARE(imageCatalog.getCurrent(), QString{});
 }

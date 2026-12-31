@@ -24,6 +24,7 @@ The main goal is to have a free-of-charge cross-platform viewer with a simple de
 - Custom background color.
 - Custom image border color.
 - Remembers recent files.
+- Moves unwanted images to the trash.
 - Supports Apple's high-definition trackpad gestures.
 
 
@@ -102,6 +103,7 @@ All operations have assigned shortcuts and all of them can be user re-assigned e
 | ﻿<kbd>﻿w</kbd>   | <kbd>w</kbd>                | <kbd>w</kbd>                | Fit to window                 |
 | ﻿<kbd>﻿[</kbd>   | <kbd>[</kbd>                | <kbd>[</kbd>                | Previous image                |
 | ﻿<kbd>﻿]</kbd>   | <kbd>]</kbd>                | <kbd>]</kbd>                | Next image                    |
+| ﻿<kbd>﻿⌘⌫</kbd>  | <kbd>DEL</kbd>              | <kbd>DEL</kbd>              | Move to trash                 |
 | ﻿<kbd>﻿i</kbd>   | <kbd>i</kbd>                | <kbd>i</kbd>                | Scroll up                     |
 | ﻿<kbd>﻿k</kbd>   | <kbd>k</kbd>                | <kbd>k</kbd>                | Scroll down                   |
 | ﻿<kbd>﻿j</kbd>   | <kbd>j</kbd>                | <kbd>j</kbd>                | Scroll left                   |

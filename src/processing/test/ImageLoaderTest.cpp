@@ -58,3 +58,30 @@ void ImageLoaderTest::getImageAnimated() const
     QCOMPARE(loader.nextImageDelay(), expectedDelay);
     QCOMPARE(loader.getNextImage(), expectedImage1);
 }
+
+void ImageLoaderTest::release() const
+{
+    const QTemporaryDir directory;
+    QVERIFY(directory.isValid());
+
+    for (const auto sourcePath : {ImageLoaderTest::png1FilePath, ImageLoaderTest::animatedNumbersFilePath})
+    {
+        const QString filePath {directory.filePath(QFileInfo(sourcePath).fileName())};
+        QVERIFY(QFile::copy(makeAbsolutePath(sourcePath), filePath));
+
+        ImageLoader loader;
+        QCOMPARE(loader.loadImage(filePath), true);
+        QVERIFY(!loader.getImage().isNull());
+
+        loader.release();
+        QVERIFY(loader.getImage().isNull());
+        QCOMPARE(loader.isAnimated(), false);
+
+        // An opened file cannot be removed on Windows
+        QVERIFY(QFile::remove(filePath));
+
+        // The loader can be used again
+        QCOMPARE(loader.loadImage(makeAbsolutePath(sourcePath)), true);
+        QVERIFY(!loader.getImage().isNull());
+    }
+}

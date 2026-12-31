@@ -40,12 +40,15 @@ public:
 
 protected:
     void changeEvent(QEvent *) override;
+    [[nodiscard]] bool confirmMoveToTrash(const QString &filePath);
     void contextMenuEvent(QContextMenuEvent *event) override;
     [[nodiscard]] QString getRecentFile(qsizetype item) const;
     static void loadTranslators();
+    [[nodiscard]] bool isAnotherFileSelected() const;
     void propagateBackgroundSettings() const;
     void propagateBorderSettings() const;
     [[nodiscard]] QString registerProcessedImage(const QString &filePath, bool addToRecentFiles = true);
+    void removeRecentFile(const QString &filePath) const;
     void restoreRecentFiles();
     void showImage(bool addToRecentFiles);
 
@@ -67,6 +70,7 @@ protected slots:
     void onImageDimensionsChanged(int width, int height) const;
     void onImageSizeChanged(uint64_t size) const;
     void onMenuBarToggled(bool toggled) const;
+    void onMoveToTrashTriggered();
     void onNextImageTriggered();
     void onOriginalSizeTriggered() const;
     void onPicturesDirClicked() const;

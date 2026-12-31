@@ -16,6 +16,7 @@ VookiImageViewer - a tool for showing images.
 #include <QGuiApplication>
 #include <QPaintEvent>
 #include <QPainter>
+#include <QThreadPool>
 #include <QtConcurrent>
 #include <cmath>
 #include <qcorofuture.h>
@@ -40,12 +41,22 @@ void ImageAreaWidget::drawBorder(const bool draw, const QColor &color)
 
 QCoro::Task<bool> ImageAreaWidget::showImage(const QString &fileName)
 {
-    if (!m_imageLoader.loadImage(fileName))
+    // Nothing to show, e.g. a directory without images.
+    if (fileName.isEmpty())
+    {
+        m_imageLoader.release();
         co_return false;
+    }
 
-    m_originalImage = m_imageLoader.getImage();
-    if (m_originalImage.isNull())
+    // Never keep the previous image, it would look like the content of the requested file.
+    if (!m_imageLoader.loadImage(fileName) || m_imageLoader.getImage().isNull())
+    {
+        clearImage();
         co_return false;
+    }
+
+    m_fileName = fileName;
+    m_originalImage = m_imageLoader.getImage();
 
     // Start metadata extraction asynchronously
     auto metadataTask = extractMetadata(fileName);
@@ -68,6 +79,26 @@ QCoro::Task<bool> ImageAreaWidget::showImage(const QString &fileName)
     }
 
     co_return true;
+}
+
+void ImageAreaWidget::clearImage()
+{
+    m_imageLoader.release();
+    m_fileName.clear();
+    m_originalImage = QImage();
+    m_finalImage = QImage();
+    m_imageProcessor.bind(m_originalImage);
+    update();
+
+    emit imageInformationParsed({});
+}
+
+void ImageAreaWidget::releaseImageFile()
+{
+    // An opened file can be neither moved nor deleted on Windows. Metadata are read from the file in the background.
+    constexpr int metadataTimeout {5000};
+    m_imageLoader.release();
+    QThreadPool::globalInstance()->waitForDone(metadataTimeout);
 }
 
 void ImageAreaWidget::repaintWithTransformations()
@@ -117,6 +148,10 @@ void ImageAreaWidget::onIncreaseOffsetY(const int pixels)
 
 void ImageAreaWidget::onNextImage()
 {
+    // The animation might have been closed since the timer was started.
+    if (m_imageLoader.imageCount() <= 1)
+        return;
+
     m_originalImage = m_imageLoader.getNextImage();
     m_imageProcessor.bind(m_originalImage, false);
     transformImage();
@@ -361,8 +396,9 @@ QCoro::Task<void> ImageAreaWidget::extractMetadata(const QString &fileName)
     auto infoConnection = connect(metadataExtractor.get(),
         &MetadataExtractor::imageInformationParsed,
         this,
-        [safeThis](const std::vector<std::pair<QString, QString>> &information) {
-        if (safeThis)
+        [safeThis, fileName](const std::vector<std::pair<QString, QString>> &information) {
+        // Another image might be shown in the meantime.
+        if (safeThis && safeThis->m_fileName == fileName)
             safeThis->emit imageInformationParsed(information);
     });
 

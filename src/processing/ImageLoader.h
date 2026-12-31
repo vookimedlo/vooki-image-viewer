@@ -22,6 +22,7 @@ public:
     DISABLE_COPY_MOVE(ImageLoader);
 
     bool loadImage(const QString &fileName);
+    void release();
     [[nodiscard]] const QImage &getImage();
     [[nodiscard]] const QImage &getNextImage();
     [[nodiscard]] bool isAnimated() const;
