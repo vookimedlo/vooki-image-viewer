@@ -53,8 +53,6 @@ jobs:
           dir: ${{ runner.temp }}/qt
           cache: true
           setup-python: false
-          # See win-build.yml, aqtinstall 3.3.0 does not support Qt 6.11+ properly.
-          aqtsource: "git+https://github.com/jdpurcell/aqtinstall.git@6f0f842da47c744cdc814cd94da9828d934d7bf0"
       - name: install build tools
         run: brew install autoconf automake libtool nasm
       - name: build the application
