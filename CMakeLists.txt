@@ -9,6 +9,7 @@
 
 
 CMAKE_MINIMUM_REQUIRED(VERSION 3.18.4)
+# The last two major macOS releases are supported, i.e. 26 (Tahoe) and 27 (Golden Gate).
 SET(CMAKE_OSX_DEPLOYMENT_TARGET "26.0" CACHE STRING "Minimum OS X version to target for deployment (at runtime); newer APIs weak linked.")
 SET(ENV{MACOSX_DEPLOYMENT_TARGET} ${CMAKE_OSX_DEPLOYMENT_TARGET})
 

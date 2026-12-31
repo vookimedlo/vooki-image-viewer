@@ -1,0 +1,209 @@
+name: MacOS Packages
+
+# Packages are signed and notarized just for release tags and on a manual request.
+# Pull requests get unsigned packages only, no secrets are needed for them.
+on:
+  push:
+    tags:
+      - 'v*'
+  pull_request:
+    paths:
+      - '.github/workflows/macos-package.yml'
+      - 'build/cmake/platform/mac/**'
+      - 'CMakeLists.txt'
+  workflow_dispatch:
+    inputs:
+      sign:
+        description: 'Sign and notarize the packages (master and release tags only).'
+        default: false
+        type: boolean
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  QT_VERSION: "6.12.0"
+  CI_DIR: build/cmake/platform/mac/ci
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: install qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          host: mac
+          target: desktop
+          arch: clang_64
+          modules: qtimageformats
+          version: ${{ env.QT_VERSION }}
+          dir: ${{ runner.temp }}/qt
+          cache: true
+          setup-python: false
+          # See win-build.yml, aqtinstall 3.3.0 does not support Qt 6.11+ properly.
+          aqtsource: "git+https://github.com/jdpurcell/aqtinstall.git@6f0f842da47c744cdc814cd94da9828d934d7bf0"
+      - name: install build tools
+        run: brew install autoconf automake libtool nasm
+      - name: build the application
+        run: |
+          "$CI_DIR/build-app.sh" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/build"
+      - name: prepare the application
+        run: |
+          mkdir "$RUNNER_TEMP/unsigned"
+          ditto "$RUNNER_TEMP/build/build/cmake/VookiImageViewer.app" "$RUNNER_TEMP/unsigned/VookiImageViewer.app"
+          "$CI_DIR/sign-app.sh" "$RUNNER_TEMP/unsigned/VookiImageViewer.app" -
+      - name: verify the application
+        run: |
+          "$CI_DIR/verify-app.sh" "$RUNNER_TEMP/unsigned/VookiImageViewer.app"
+      - name: start the application
+        run: |
+          mv "$RUNNER_TEMP/qt" "$RUNNER_TEMP/qt-hidden"
+          trap 'mv "$RUNNER_TEMP/qt-hidden" "$RUNNER_TEMP/qt"' EXIT
+          "$CI_DIR/smoke-test.sh" "$RUNNER_TEMP/unsigned/VookiImageViewer.app"
+      - name: create unsigned packages
+        working-directory: ${{ runner.temp }}/unsigned
+        run: |
+          # Permissions and symlinks would be lost without the archive.
+          COPYFILE_DISABLE=1 tar -czf VookiImageViewer.app.tar.gz VookiImageViewer.app
+          python3 -m pip install --require-hashes --only-binary :all: -r "$GITHUB_WORKSPACE/$CI_DIR/dmg-requirements.txt"
+          "$GITHUB_WORKSPACE/$CI_DIR/create-dmg.sh" VookiImageViewer.app VookiImageViewer-unsigned.dmg
+          "$GITHUB_WORKSPACE/$CI_DIR/../create-cask.sh" VookiImageViewer.app VookiImageViewer.app.tar.gz vookiimageviewer-macos.rb
+          cat vookiimageviewer-macos.rb
+      - uses: actions/upload-artifact@v7
+        with:
+          name: macos-unsigned-app
+          path: ${{ runner.temp }}/unsigned/VookiImageViewer.app.tar.gz
+          if-no-files-found: error
+          retention-days: 5
+      - uses: actions/upload-artifact@v7
+        with:
+          name: macos-unsigned-dmg
+          path: ${{ runner.temp }}/unsigned/VookiImageViewer-unsigned.dmg
+          if-no-files-found: error
+          retention-days: 5
+
+  # The application is built by the previous job, so 3rd-party sources are never built next to the secrets.
+  sign:
+    needs: build
+    if: >-
+      (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) ||
+      (github.event_name == 'workflow_dispatch' && inputs.sign &&
+       (github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/v')))
+    runs-on: macos-26
+    timeout-minutes: 180
+    environment: macos-release
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: install dmgbuild
+        run: |
+          python3 -m pip install --require-hashes --only-binary :all: -r "$CI_DIR/dmg-requirements.txt"
+      - uses: actions/download-artifact@v8
+        with:
+          name: macos-unsigned-app
+          path: ${{ runner.temp }}/release
+      - name: unpack the application
+        working-directory: ${{ runner.temp }}/release
+        run: |
+          tar -xzf VookiImageViewer.app.tar.gz
+          rm VookiImageViewer.app.tar.gz
+          VERSION=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" VookiImageViewer.app/Contents/Info.plist)
+          echo "Version $VERSION"
+          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::The application version $VERSION does not match the tag $GITHUB_REF_NAME."
+            exit 1
+          fi
+      - name: sign the application
+        env:
+          MACOS_CERTIFICATE_P12: ${{ secrets.MACOS_CERTIFICATE_P12 }}
+          MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+        run: |
+          IDENTITY=$("$CI_DIR/import-certificate.sh" "$RUNNER_TEMP/signing.keychain-db")
+          echo "IDENTITY=$IDENTITY" >> "$GITHUB_ENV"
+          "$CI_DIR/sign-app.sh" "$RUNNER_TEMP/release/VookiImageViewer.app" "$IDENTITY"
+      - name: notarize the application
+        env:
+          NOTARY_KEY_P8: ${{ secrets.NOTARY_KEY_P8 }}
+          NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          NOTARY_ISSUER_ID: ${{ secrets.NOTARY_ISSUER_ID }}
+        run: |
+          APP="$RUNNER_TEMP/release/VookiImageViewer.app"
+          ditto -c -k --sequesterRsrc --keepParent "$APP" "$RUNNER_TEMP/notarization.zip"
+          "$CI_DIR/notarize.sh" "$RUNNER_TEMP/notarization.zip"
+          xcrun stapler staple "$APP"
+      - name: create the disk image
+        run: |
+          "$CI_DIR/create-dmg.sh" "$RUNNER_TEMP/release/VookiImageViewer.app" "$RUNNER_TEMP/release/VookiImageViewer.dmg"
+          codesign --force --timestamp --sign "$IDENTITY" "$RUNNER_TEMP/release/VookiImageViewer.dmg"
+      - name: remove the certificate
+        if: always()
+        run: security delete-keychain "$RUNNER_TEMP/signing.keychain-db" || true
+      - name: notarize the disk image
+        env:
+          NOTARY_KEY_P8: ${{ secrets.NOTARY_KEY_P8 }}
+          NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          NOTARY_ISSUER_ID: ${{ secrets.NOTARY_ISSUER_ID }}
+        run: |
+          "$CI_DIR/notarize.sh" "$RUNNER_TEMP/release/VookiImageViewer.dmg"
+          xcrun stapler staple "$RUNNER_TEMP/release/VookiImageViewer.dmg"
+      - name: create the Homebrew package
+        working-directory: ${{ runner.temp }}/release
+        run: |
+          ditto -c -k --sequesterRsrc --keepParent VookiImageViewer.app VookiImageViewer-brew-macos.zip
+          "$GITHUB_WORKSPACE/$CI_DIR/../create-cask.sh" VookiImageViewer.app VookiImageViewer-brew-macos.zip vookiimageviewer-macos.rb
+          cat vookiimageviewer-macos.rb
+      - name: verify the packages
+        run: |
+          mkdir "$RUNNER_TEMP/zip" "$RUNNER_TEMP/dmg"
+          ditto -x -k "$RUNNER_TEMP/release/VookiImageViewer-brew-macos.zip" "$RUNNER_TEMP/zip"
+          "$CI_DIR/verify-app.sh" "$RUNNER_TEMP/zip/VookiImageViewer.app" --notarized
+          codesign --verify --verbose=2 "$RUNNER_TEMP/release/VookiImageViewer.dmg"
+          xcrun stapler validate "$RUNNER_TEMP/release/VookiImageViewer.dmg"
+          hdiutil attach -nobrowse -readonly -mountpoint "$RUNNER_TEMP/dmg" "$RUNNER_TEMP/release/VookiImageViewer.dmg"
+          trap 'hdiutil detach "$RUNNER_TEMP/dmg"' EXIT
+          "$CI_DIR/verify-app.sh" "$RUNNER_TEMP/dmg/VookiImageViewer.app" --notarized
+      - name: attest build provenance
+        uses: actions/attest-build-provenance@v4
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          subject-path: |
+            ${{ runner.temp }}/release/VookiImageViewer.dmg
+            ${{ runner.temp }}/release/VookiImageViewer-brew-macos.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          name: macos-packages
+          path: |
+            ${{ runner.temp }}/release/VookiImageViewer.dmg
+            ${{ runner.temp }}/release/VookiImageViewer-brew-macos.zip
+            ${{ runner.temp }}/release/vookiimageviewer-macos.rb
+          if-no-files-found: error
+          retention-days: 30
+      - name: release
+        uses: softprops/action-gh-release@v3
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          draft: true
+          files: |
+            ${{ runner.temp }}/release/VookiImageViewer.dmg
+            ${{ runner.temp }}/release/VookiImageViewer-brew-macos.zip
