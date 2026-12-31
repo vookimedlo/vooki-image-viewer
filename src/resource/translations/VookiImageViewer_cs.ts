@@ -751,6 +751,25 @@
         <translation>Zobrazení/Schování hlavní nabídky</translation>
     </message>
     <message>
+        <source>Move to Trash</source>
+        <extracomment>Menu item: &quot;File-&gt;Move to Trash&quot;
+----------
+Toolbar action tool tip</extracomment>
+        <translation>Přesunout do koše</translation>
+    </message>
+    <message>
+        <source>Do you want to move this image to the trash?</source>
+        <translation>Chcete přesunout tento obrázek do koše?</translation>
+    </message>
+    <message>
+        <source>Do not ask again</source>
+        <translation>Příště se neptat</translation>
+    </message>
+    <message>
+        <source>The image could not be moved to the trash.</source>
+        <translation>Obrázek se nepodařilo přesunout do koše.</translation>
+    </message>
+    <message>
         <location filename="../../ui/forms/MainWindow.ui" line="521"/>
         <source>StatusBar</source>
         <extracomment>Menu item: &quot;Window-&gt;Show-&gt;StatusBar&quot;</extracomment>
@@ -1279,6 +1298,10 @@ Toolbar action tool tip</extracomment>
     <message>
         <source>Hide menubar</source>
         <translation>Schování hlavní nabídky</translation>
+    </message>
+    <message>
+        <source>Ask before moving an image to the trash</source>
+        <translation>Potvrzení před přesunutím obrázku do koše</translation>
     </message>
     <message>
         <location filename="../../ui/forms/SettingsDialog.ui" line="183"/>

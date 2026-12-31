@@ -751,6 +751,25 @@
         <translation>Εμφάνιση/απόκρυψη γραμμής μενού</translation>
     </message>
     <message>
+        <source>Move to Trash</source>
+        <extracomment>Menu item: &quot;File-&gt;Move to Trash&quot;
+----------
+Toolbar action tool tip</extracomment>
+        <translation>Μετακίνηση στον κάδο</translation>
+    </message>
+    <message>
+        <source>Do you want to move this image to the trash?</source>
+        <translation>Θέλετε να μετακινήσετε αυτήν την εικόνα στον κάδο;</translation>
+    </message>
+    <message>
+        <source>Do not ask again</source>
+        <translation>Να μην ερωτηθώ ξανά</translation>
+    </message>
+    <message>
+        <source>The image could not be moved to the trash.</source>
+        <translation>Δεν ήταν δυνατή η μετακίνηση της εικόνας στον κάδο.</translation>
+    </message>
+    <message>
         <location filename="../../ui/forms/MainWindow.ui" line="521"/>
         <source>StatusBar</source>
         <extracomment>Menu item: &quot;Window-&gt;Show-&gt;StatusBar&quot;</extracomment>
@@ -1279,6 +1298,10 @@ Toolbar action tool tip</extracomment>
     <message>
         <source>Hide menubar</source>
         <translation>Απόκρυψη γραμμής μενού</translation>
+    </message>
+    <message>
+        <source>Ask before moving an image to the trash</source>
+        <translation>Ερώτηση πριν από τη μετακίνηση εικόνας στον κάδο</translation>
     </message>
     <message>
         <location filename="../../ui/forms/SettingsDialog.ui" line="183"/>

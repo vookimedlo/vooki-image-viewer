@@ -751,6 +751,25 @@
         <translation>Menüsor megjelenítése/elrejtése</translation>
     </message>
     <message>
+        <source>Move to Trash</source>
+        <extracomment>Menu item: &quot;File-&gt;Move to Trash&quot;
+----------
+Toolbar action tool tip</extracomment>
+        <translation>Áthelyezés a Lomtárba</translation>
+    </message>
+    <message>
+        <source>Do you want to move this image to the trash?</source>
+        <translation>Áthelyezi ezt a képet a Lomtárba?</translation>
+    </message>
+    <message>
+        <source>Do not ask again</source>
+        <translation>Ne kérdezze meg újra</translation>
+    </message>
+    <message>
+        <source>The image could not be moved to the trash.</source>
+        <translation>A képet nem sikerült áthelyezni a Lomtárba.</translation>
+    </message>
+    <message>
         <location filename="../../ui/forms/MainWindow.ui" line="521"/>
         <source>StatusBar</source>
         <extracomment>Menu item: &quot;Window-&gt;Show-&gt;StatusBar&quot;</extracomment>
@@ -1279,6 +1298,10 @@ Toolbar action tool tip</extracomment>
     <message>
         <source>Hide menubar</source>
         <translation>Menüsor elrejtése</translation>
+    </message>
+    <message>
+        <source>Ask before moving an image to the trash</source>
+        <translation>Megerősítés kérése a kép Lomtárba helyezése előtt</translation>
     </message>
     <message>
         <location filename="../../ui/forms/SettingsDialog.ui" line="183"/>

@@ -751,6 +751,25 @@
         <translation>显示/隐藏菜单栏</translation>
     </message>
     <message>
+        <source>Move to Trash</source>
+        <extracomment>Menu item: &quot;File-&gt;Move to Trash&quot;
+----------
+Toolbar action tool tip</extracomment>
+        <translation>移到回收站</translation>
+    </message>
+    <message>
+        <source>Do you want to move this image to the trash?</source>
+        <translation>是否将此图像移到回收站？</translation>
+    </message>
+    <message>
+        <source>Do not ask again</source>
+        <translation>不再询问</translation>
+    </message>
+    <message>
+        <source>The image could not be moved to the trash.</source>
+        <translation>无法将图像移到回收站。</translation>
+    </message>
+    <message>
         <location filename="../../ui/forms/MainWindow.ui" line="521"/>
         <source>StatusBar</source>
         <extracomment>Menu item: &quot;Window-&gt;Show-&gt;StatusBar&quot;</extracomment>
@@ -1279,6 +1298,10 @@ Toolbar action tool tip</extracomment>
     <message>
         <source>Hide menubar</source>
         <translation>隐藏菜单栏</translation>
+    </message>
+    <message>
+        <source>Ask before moving an image to the trash</source>
+        <translation>将图像移到回收站前询问</translation>
     </message>
     <message>
         <location filename="../../ui/forms/SettingsDialog.ui" line="183"/>

@@ -751,6 +751,25 @@
         <translation>Menubalk tonen/verbergen</translation>
     </message>
     <message>
+        <source>Move to Trash</source>
+        <extracomment>Menu item: &quot;File-&gt;Move to Trash&quot;
+----------
+Toolbar action tool tip</extracomment>
+        <translation>Naar prullenbak verplaatsen</translation>
+    </message>
+    <message>
+        <source>Do you want to move this image to the trash?</source>
+        <translation>Wilt u deze afbeelding naar de prullenbak verplaatsen?</translation>
+    </message>
+    <message>
+        <source>Do not ask again</source>
+        <translation>Niet meer vragen</translation>
+    </message>
+    <message>
+        <source>The image could not be moved to the trash.</source>
+        <translation>De afbeelding kon niet naar de prullenbak worden verplaatst.</translation>
+    </message>
+    <message>
         <location filename="../../ui/forms/MainWindow.ui" line="521"/>
         <source>StatusBar</source>
         <extracomment>Menu item: &quot;Window-&gt;Show-&gt;StatusBar&quot;</extracomment>
@@ -1279,6 +1298,10 @@ Toolbar action tool tip</extracomment>
     <message>
         <source>Hide menubar</source>
         <translation>Menubalk verbergen</translation>
+    </message>
+    <message>
+        <source>Ask before moving an image to the trash</source>
+        <translation>Vragen voordat een afbeelding naar de prullenbak wordt verplaatst</translation>
     </message>
     <message>
         <location filename="../../ui/forms/SettingsDialog.ui" line="183"/>

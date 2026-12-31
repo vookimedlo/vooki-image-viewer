@@ -751,6 +751,25 @@
         <translation>Hiện/ẩn thanh menu</translation>
     </message>
     <message>
+        <source>Move to Trash</source>
+        <extracomment>Menu item: &quot;File-&gt;Move to Trash&quot;
+----------
+Toolbar action tool tip</extracomment>
+        <translation>Chuyển vào thùng rác</translation>
+    </message>
+    <message>
+        <source>Do you want to move this image to the trash?</source>
+        <translation>Bạn có muốn chuyển ảnh này vào thùng rác không?</translation>
+    </message>
+    <message>
+        <source>Do not ask again</source>
+        <translation>Không hỏi lại</translation>
+    </message>
+    <message>
+        <source>The image could not be moved to the trash.</source>
+        <translation>Không thể chuyển ảnh vào thùng rác.</translation>
+    </message>
+    <message>
         <location filename="../../ui/forms/MainWindow.ui" line="521"/>
         <source>StatusBar</source>
         <extracomment>Menu item: &quot;Window-&gt;Show-&gt;StatusBar&quot;</extracomment>
@@ -1279,6 +1298,10 @@ Toolbar action tool tip</extracomment>
     <message>
         <source>Hide menubar</source>
         <translation>Ẩn thanh menu</translation>
+    </message>
+    <message>
+        <source>Ask before moving an image to the trash</source>
+        <translation>Hỏi trước khi chuyển ảnh vào thùng rác</translation>
     </message>
     <message>
         <location filename="../../ui/forms/SettingsDialog.ui" line="183"/>
