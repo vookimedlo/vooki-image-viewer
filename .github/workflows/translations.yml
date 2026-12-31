@@ -23,4 +23,4 @@ jobs:
           sudo apt-get install -y --no-install-recommends qt6-l10n-tools
       - name: check translations
         run: |
-          python3 src/resource/translations/check_translations.py --lupdate /usr/lib/qt6/bin/lupdate
+          PATH="/usr/lib/qt6/bin:$PATH" python3 src/resource/translations/check_translations.py --lupdate

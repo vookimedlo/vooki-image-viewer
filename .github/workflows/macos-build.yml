@@ -32,15 +32,17 @@ jobs:
     - name: build sources
       run: |
         WORKDIR=`pwd`
+        # Do not run more jobs than the runner has processors, an unlimited "make -j" took hours.
+        JOBS=$(sysctl -n hw.ncpu)
         cd ..
         cmake -DCMAKE_BUILD_TYPE=Release -DAPPLE_FAT_ARCH=OFF -DBUILD_DEPENDENCIES=ON -H. -Bbuild $WORKDIR
         cd build
-        make -j
+        make -j$JOBS
         gls -Q | grep -v EPs | xargs rm -rf
         cd ..
         echo "==============================================="
         cmake -DCMAKE_BUILD_TYPE=Release -DAPPLE_FAT_ARCH=OFF -H. -Bbuild $WORKDIR
         cd build
-        make -j install
+        make -j$JOBS install
         ls -l
         cd ..
