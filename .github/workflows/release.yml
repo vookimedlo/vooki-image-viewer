@@ -1,0 +1,109 @@
+name: Release
+
+# All packages are built by a single run and attached to the draft release by a single job. Builds finishing
+# at the same time would otherwise create several drafts. Nothing is attached unless all builds succeed.
+#
+# Pull requests and manual runs are rehearsals, packages are built and checked, but no release is created.
+on:
+  push:
+    tags:
+      - 'v*'
+  pull_request:
+    paths:
+      - '.github/workflows/release.yml'
+      - '.github/scripts/collect_release_packages.py'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    uses: ./.github/workflows/linux-build.yml
+
+  windows:
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    uses: ./.github/workflows/win-build.yml
+
+  macos:
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    uses: ./.github/workflows/macos-package.yml
+    with:
+      sign: ${{ github.event_name != 'pull_request' }}
+    # The values come from the macos-release environment, but they are empty unless they are passed here.
+    secrets:
+      MACOS_CERTIFICATE_P12: ${{ secrets.MACOS_CERTIFICATE_P12 }}
+      MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+      NOTARY_KEY_P8: ${{ secrets.NOTARY_KEY_P8 }}
+      NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+      NOTARY_ISSUER_ID: ${{ secrets.NOTARY_ISSUER_ID }}
+
+  packages:
+    needs: [linux, windows, macos]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          path: artifacts
+      - name: collect packages
+        env:
+          RELEASE_TAG: ${{ github.event_name == 'push' && github.ref_name || '' }}
+        run: python3 .github/scripts/collect_release_packages.py artifacts release
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-packages
+          path: release
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: true
+          retention-days: 5
+
+  draft:
+    needs: packages
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-packages
+          path: release
+      - name: attach packages to the draft release
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # Prints "true" for a draft, "false" for a published release and nothing if there is no release.
+          DRAFT=$(gh release list --limit 100 --json tagName,isDraft --jq '.[] | select(.tagName == env.RELEASE_TAG) | .isDraft')
+          case "$DRAFT" in
+            "")
+              gh release create "$RELEASE_TAG" release/* --draft --verify-tag --title "$RELEASE_TAG" --notes ""
+              ;;
+            true)
+              echo "Using the existing draft."
+              gh release upload "$RELEASE_TAG" release/* --clobber
+              ;;
+            false)
+              echo "::error::The release $RELEASE_TAG has been already published, its packages are left untouched."
+              exit 1
+              ;;
+            *)
+              echo "::error::There are several releases for the tag $RELEASE_TAG, keep just one of them."
+              exit 1
+              ;;
+          esac
