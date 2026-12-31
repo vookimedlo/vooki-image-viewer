@@ -38,16 +38,21 @@ jobs:
             solidcraft-ui/target
           key: test-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/Cargo.lock') }}
       - name: core
+        shell: bash
         run: |
-          cargo fmt -p vooki-core --check
-          cargo clippy --locked -p vooki-core --all-targets -- -D warnings
-          cargo test --locked -p vooki-core
+          run() { bash .github/run.sh "$@"; }
+          run cargo fmt -p vooki-core --check
+          run cargo clippy --locked -p vooki-core --all-targets -- -D warnings
+          run cargo test --locked -p vooki-core
       - name: application
+        if: success() || failure()
+        shell: bash
         working-directory: solidcraft-ui
         run: |
-          cargo fmt -p vooki-image-viewer --check
-          cargo clippy --locked --all-targets -- -D warnings
-          cargo test --locked
+          run() { bash ../.github/run.sh "$@"; }
+          run cargo fmt -p vooki-image-viewer --check
+          run cargo clippy --locked --all-targets -- -D warnings
+          run cargo test --locked
 
   windows:
     needs: test
@@ -69,8 +74,8 @@ jobs:
           wix eula accept wix7
           wix extension add --global WixToolset.UI.wixext/7.0.1
       - name: build packages
-        shell: pwsh
-        run: ./packaging/windows/build.ps1 -Arch ${{ matrix.arch }}
+        shell: bash
+        run: bash .github/run.sh pwsh -File packaging/windows/build.ps1 -Arch ${{ matrix.arch }}
       - uses: actions/upload-artifact@v7
         with:
           name: windows-${{ matrix.arch }}
@@ -84,7 +89,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: rustup target add x86_64-apple-darwin aarch64-apple-darwin
-      - run: sh packaging/macos/build.sh
+      - run: bash .github/run.sh sh packaging/macos/build.sh
       - uses: actions/upload-artifact@v7
         with:
           name: macos
@@ -112,8 +117,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libxkbcommon-dev libwayland-dev desktop-file-utils
           cargo install --locked cargo-deb cargo-generate-rpm
-      - run: desktop-file-validate packaging/linux/*.desktop
-      - run: sh packaging/linux/build.sh
+      - run: bash .github/run.sh desktop-file-validate packaging/linux/*.desktop
+      - run: bash .github/run.sh sh packaging/linux/build.sh
       - uses: actions/upload-artifact@v7
         with:
           name: linux-${{ matrix.arch }}
