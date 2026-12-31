@@ -218,6 +218,24 @@ dnf install vookiimageviewer
 
 -----------------
 
+## Code signing policy
+The Windows packages published so far are not signed. The project is applying for the code signing provided to open source projects by the SignPath Foundation, the following rules apply to all signed releases.
+
+Free code signing provided by [SignPath.io][8], certificate by [SignPath Foundation][9].
+
+- Only the packages built by the [GitHub Actions][10] of this repository from a release tag are signed.
+- Every signing request is approved manually.
+- 3rd-party libraries included in the packages, e.g. Qt or KDE image plugins, are not signed on behalf of this project.
+
+| ROLE                    | MEMBERS                            |
+|-------------------------|------------------------------------|
+| Committer and reviewer  | [Michal Duda][11]                  |
+| Approver                | [Michal Duda][11]                  |
+
+**Privacy policy:** This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
+
+-----------------
+
 ## Builds
 All binaries could be built easily. For your convenience, GitHub's Actions are used to continuously check if the current source code is buildable on the Linux and macOS.
 
@@ -236,3 +254,7 @@ Homepage: [https://vookiimageviewer.cz/][4]
 [5]: https://github.com/vookimedlo/vooki-image-viewer/releases/latest
 [6]: https://cloudsmith.io/
 [7]: https://github.com/vookimedlo/vooki-image-viewer/issues/new
+[8]: https://about.signpath.io/
+[9]: https://signpath.org/
+[10]: https://github.com/vookimedlo/vooki-image-viewer/actions
+[11]: https://github.com/vookimedlo
