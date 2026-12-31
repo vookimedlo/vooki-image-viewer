@@ -204,6 +204,8 @@ if (APPLE)
     SET(MACOSX_BUNDLE_COPYRIGHT "Michal Duda")
     SET(MACOSX_BUNDLE_INFO_STRING "Lightweight image viewer")
     SET(MACOSX_BUNDLE_SHORT_VERSION_STRING ${VERSION})
+    # Only numbers separated by dots are allowed here.
+    STRING(REGEX MATCH "^[0-9]+(\\.[0-9]+)*" MACOSX_BUNDLE_BUNDLE_VERSION "${VERSION}")
     SET(MACOSX_BUNDLE_GUI_IDENTIFIER "cz.VookiImageViewer")
 
     SET_SOURCE_FILES_PROPERTIES(../../src/resource/openclipart/vookiimageviewericon.icns PROPERTIES MACOSX_PACKAGE_LOCATION "Resources")
