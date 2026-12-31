@@ -12,7 +12,7 @@ The `MacOS Packages` workflow creates a universal (Intel and Apple Silicon) DMG,
 |---------------------------------------------|-----------------------------------------------------------------|
 | a pull request changing the macOS packaging | unsigned packages                                               |
 | a manual run                                | unsigned packages, signed and notarized if `sign` is checked    |
-| a tag `v*`                                  | signed and notarized packages attached to the draft release     |
+| the `Release` workflow for a tag `v*`       | signed and notarized packages attached to the draft release     |
 
 The signing needs an environment `macos-release` (Settings / Environments). Allow it just for the `master` branch and
 `v*` tags, add yourself as a required reviewer and create these environment secrets:
