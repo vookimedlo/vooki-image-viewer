@@ -35,10 +35,12 @@ public:
         GENERAL_ERROR
     };
 
+    [[nodiscard]] QMenu *createPopupMenu() override;
     HANDLE_RESULT_E handleImagePath(const QString &path, bool addToRecentFiles = true);
 
 protected:
     void changeEvent(QEvent *) override;
+    void contextMenuEvent(QContextMenuEvent *event) override;
     [[nodiscard]] QString getRecentFile(qsizetype item) const;
     static void loadTranslators();
     void propagateBackgroundSettings() const;
@@ -64,6 +66,7 @@ protected slots:
     void onHomeDirClicked() const;
     void onImageDimensionsChanged(int width, int height) const;
     void onImageSizeChanged(uint64_t size) const;
+    void onMenuBarToggled(bool toggled) const;
     void onNextImageTriggered();
     void onOriginalSizeTriggered() const;
     void onPicturesDirClicked() const;
@@ -86,6 +89,7 @@ private:
     struct
     {
         bool isFileSystemNavigationVisible;
+        bool isMenuBarVisible;
         bool isStatusBarVisible;
         bool isToolBarVisible;
         bool isInformationVisible;

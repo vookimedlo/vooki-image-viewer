@@ -25,6 +25,14 @@ void SettingsTest::initializeSettings() const
     QCOMPARE(allKeys.size(), m_expectedKeys.size());
     const std::unordered_set<QString> settingsKeys {allKeys.begin(), allKeys.end()};
     QCOMPARE(settingsKeys, m_expectedKeys);
+
+    // Everything visible by default is hidden in the fullscreen mode, except the native macOS menubar
+#ifdef Q_OS_MACOS
+    QCOMPARE(settings.value(SETTINGS_FULLSCREEN_HIDE_MENUBAR).toBool(), false);
+#else
+    QCOMPARE(settings.value(SETTINGS_FULLSCREEN_HIDE_MENUBAR).toBool(), true);
+#endif
+    QCOMPARE(settings.value(SETTINGS_WINDOW_HIDE_MENUBAR).toBool(), false);
 }
 
 void SettingsTest::initializeSettingsByMenu() const

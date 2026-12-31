@@ -741,6 +741,16 @@
         <translation>Ajustar a la ventana</translation>
     </message>
     <message>
+        <source>MenuBar</source>
+        <extracomment>Menu item: &quot;Window-&gt;Show-&gt;MenuBar&quot;</extracomment>
+        <translation>Barra de menús</translation>
+    </message>
+    <message>
+        <source>Show/Hide MenuBar</source>
+        <extracomment>Toolbar action tool tip</extracomment>
+        <translation>Mostrar/ocultar la barra de menús</translation>
+    </message>
+    <message>
         <location filename="../../ui/forms/MainWindow.ui" line="521"/>
         <source>StatusBar</source>
         <extracomment>Menu item: &quot;Window-&gt;Show-&gt;StatusBar&quot;</extracomment>
@@ -1265,6 +1275,10 @@ Toolbar action tool tip</extracomment>
         <location filename="../../ui/forms/SettingsDialog.ui" line="174"/>
         <source>Window mode (on startup)</source>
         <translation>Modo de ventana (al iniciar)</translation>
+    </message>
+    <message>
+        <source>Hide menubar</source>
+        <translation>Ocultar la barra de menús</translation>
     </message>
     <message>
         <location filename="../../ui/forms/SettingsDialog.ui" line="183"/>
