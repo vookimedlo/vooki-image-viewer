@@ -1,0 +1,42 @@
+name: Cloudsmith
+
+# Linux packages are published once the draft release is reviewed and published.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag, e.g. v2025.11.30.'
+        required: true
+        type: string
+      dry_run:
+        description: 'Only print what would be uploaded.'
+        default: true
+        type: boolean
+
+concurrency:
+  group: ${{ github.workflow }}
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: install the Cloudsmith CLI
+        run: pip install cloudsmith-cli==1.32.3
+      - name: publish packages
+        env:
+          RELEASE_TAG: ${{ inputs.tag || github.event.release.tag_name }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CLOUDSMITH_API_KEY: ${{ secrets.CLOUDSMITH_API_KEY }}
+        run: python3 .github/scripts/publish_to_cloudsmith.py
