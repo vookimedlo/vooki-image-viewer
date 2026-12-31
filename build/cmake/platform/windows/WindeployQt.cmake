@@ -23,6 +23,6 @@ function(deployqt)
 
     ADD_CUSTOM_COMMAND(TARGET ${APPLICATION_NAME} POST_BUILD
             COMMAND "${CMAKE_COMMAND}" -E
-            env PATH="${_qt_bin_dir}" "${DEPLOYQT_EXECUTABLE}" ${DEPLOYQT_QTPATH_OPTION} --no-quick-import --no-system-d3d-compiler --compiler-runtime --no-opengl-sw "$<TARGET_FILE:${APPLICATION_NAME}>"
+            env PATH="${_qt_bin_dir}" "${DEPLOYQT_EXECUTABLE}" ${DEPLOYQT_QTPATH_OPTION} --no-quick-import --no-system-d3d-compiler --no-system-dxc-compiler --no-compiler-runtime --no-opengl-sw "$<TARGET_FILE:${APPLICATION_NAME}>"
             COMMENT "Deploying QT runtime ...")
 endfunction()
