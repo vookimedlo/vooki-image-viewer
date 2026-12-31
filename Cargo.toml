@@ -1,0 +1,52 @@
+[workspace]
+members = ["core"]
+exclude = ["solidcraft-ui"]
+
+[workspace.dependencies]
+image = { version = "0.25", default-features = false, features = [
+    "png", "jpeg", "gif", "bmp", "tga", "tiff", "webp", "qoi", "ico", "pnm", "ff", "hdr",
+] }
+
+[package]
+name = "vooki-image-viewer"
+version = "0.1.0"
+edition = "2024"
+description = "VookiImageViewer - prototyp prepisu do Rustu nad winio"
+license = "GPL-3.0-or-later"
+publish = false
+
+[features]
+default = ["winui"]
+# Na Windows vyber prave jeden backend.
+winui = [
+    "winio/winui",
+    "winio/winui-enable-cbs",
+    "dep:send_wrapper",
+    "dep:winui3",
+    "dep:windows",
+    "dep:windows-core",
+    "dep:windows-reference",
+]
+win32 = ["winio/win32"]
+
+[dependencies]
+image = { workspace = true }
+vooki-core = { path = "core" }
+futures-util = { version = "0.3", default-features = false, features = ["alloc"] }
+dirs = "6"
+winio = { version = "=0.13.0-beta.4", default-features = false, features = ["windows-dark-mode"] }
+
+[target."cfg(windows)".dependencies]
+# Prime vazby na WinUI pro to, co winio samo nenabizi (strom, zkratky, fullscreen).
+winui3 = { package = "winio-winui3", version = "=0.7.0-alpha.8", optional = true }
+windows = { package = "winio-windows-subset", version = "=0.3.0-alpha.3", optional = true }
+send_wrapper = { version = "0.6", optional = true }
+windows-core = { version = "0.100", optional = true }
+windows-reference = { version = "0.100", optional = true }
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+lto = true
+codegen-units = 1

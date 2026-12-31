@@ -1,0 +1,25 @@
+[package]
+name = "vooki-core"
+version = "0.1.0"
+edition = "2024"
+description = "Jadro VookiImageVieweru nezavisle na UI"
+license = "GPL-3.0-or-later"
+publish = false
+
+[dependencies]
+fast_image_resize = { version = "6.2", features = ["rayon"] }
+flate2 = "1"
+half = "2"
+heifer = { version = "1", default-features = false, features = ["heic", "avif"] }
+image = { workspace = true }
+image-extras = { version = "0.1", default-features = false, features = ["pcx", "wbmp", "xbm", "xpm"] }
+jxl-oxide = { version = "0.12", features = ["image", "moxcms"] }
+kamadak-exif = "0.6"
+moxcms = "0.8"
+rayon = "1"
+resvg = "0.51"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+tempfile = "3"

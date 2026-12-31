@@ -1,0 +1,115 @@
+# Aplikace: rozhrani ze sady komponent SolidCraftu (egui) nad jadrem vooki-core.
+# Samostatny workspace, aby jeho zavislosti neovlivnily prototyp nad winio.
+[workspace]
+exclude = ["vendor"]
+
+[package]
+name = "vooki-image-viewer"
+version = "0.1.0"
+edition = "2024"
+authors = ["Michal Duda <github@vookimedlo.cz>"]
+description = "Lightweight image viewer for a fast image preview."
+homepage = "https://vookiimageviewer.cz/"
+repository = "https://github.com/vookimedlo/vooki-image-viewer"
+license = "GPL-3.0-or-later"
+publish = false
+
+[[bin]]
+name = "VookiImageViewer"
+path = "src/main.rs"
+
+[dependencies]
+vooki-core = { path = "../core" }
+solidcraft-ui-kit = { path = "vendor/solidcraft/crates/ui-kit" }
+solidcraft-theme = { path = "vendor/solidcraft/crates/theme" }
+solidcraft-ui-text = { path = "vendor/solidcraft/crates/ui-text" }
+solidcraft-color = { path = "vendor/solidcraft/crates/color" }
+egui = { version = "0.38", features = ["default_fonts"] }
+eframe = { version = "0.38", default-features = false, features = [
+    "default_fonts", "wgpu", "accesskit", "clipboard", "links", "wayland", "x11",
+] }
+dirs = "6"
+rfd = "0.17"
+serde_json = "1"
+log = "0.4"
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[dev-dependencies]
+solidcraft-ui-kit = { path = "vendor/solidcraft/crates/ui-kit", features = ["test-support"] }
+image = { version = "0.25", default-features = false, features = ["png", "gif"] }
+tempfile = "3"
+
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true
+
+# Balicky pro Linux sestavuje packaging/linux/build.sh. Knihovny, ktere se nacitaji
+# az za behu, by automaticke hledani zavislosti nenaslo.
+[package.metadata.deb]
+name = "vookiimageviewer"
+section = "graphics"
+priority = "optional"
+license-file = ["../LICENSE", "0"]
+depends = "$auto, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libx11-6, libx11-xcb1, libxcursor1, libxi6, libegl1"
+recommends = "libvulkan1, mesa-vulkan-drivers, xdg-desktop-portal"
+extended-description = """\
+It has been developed to have the same viewer available for all major operating \
+systems - Windows 11, macOS and GNU/Linux. The main goal is to have a free of \
+charge cross-platform viewer with a simple design and minimum functions which \
+are commonly used."""
+assets = [
+    ["target/release/VookiImageViewer", "usr/bin/", "755"],
+    ["../packaging/linux/cz.vookimedlo.VookiImageViewer.desktop", "usr/share/applications/", "644"],
+    ["../packaging/icon/vookiimageviewericon.png", "usr/share/icons/hicolor/512x512/apps/vookiimageviewericon.png", "644"],
+    ["../CHANGELOG.md", "usr/share/doc/vookiimageviewer/", "644"],
+]
+
+[package.metadata.generate-rpm]
+name = "vookiimageviewer"
+summary = "Cross-platform lightweight image viewer for a fast image preview."
+assets = [
+    { source = "target/release/VookiImageViewer", dest = "/usr/bin/VookiImageViewer", mode = "755" },
+    { source = "../packaging/linux/cz.vookimedlo.VookiImageViewer.desktop", dest = "/usr/share/applications/cz.vookimedlo.VookiImageViewer.desktop", mode = "644" },
+    { source = "../packaging/icon/vookiimageviewericon.png", dest = "/usr/share/icons/hicolor/512x512/apps/vookiimageviewericon.png", mode = "644" },
+    { source = "../CHANGELOG.md", dest = "/usr/share/doc/vookiimageviewer/CHANGELOG.md", mode = "644", doc = true },
+    { source = "../LICENSE", dest = "/usr/share/licenses/vookiimageviewer/LICENSE", mode = "644" },
+]
+
+[package.metadata.generate-rpm.requires]
+libxkbcommon = "*"
+libxkbcommon-x11 = "*"
+libwayland-client = "*"
+libX11 = "*"
+libX11-xcb = "*"
+libXcursor = "*"
+libXi = "*"
+libglvnd-egl = "*"
+
+[package.metadata.generate-rpm.recommends]
+vulkan-loader = "*"
+mesa-vulkan-drivers = "*"
+xdg-desktop-portal = "*"
+
+# SolidCraft pouziva egui s vlastnimi upravami; jeho sada je na nich zavisla.
+[patch.crates-io]
+ecolor = { path = "vendor/egui/crates/ecolor" }
+eframe = { path = "vendor/egui/crates/eframe" }
+egui = { path = "vendor/egui/crates/egui" }
+egui-wgpu = { path = "vendor/egui/crates/egui-wgpu" }
+egui-winit = { path = "vendor/egui/crates/egui-winit" }
+egui_glow = { path = "vendor/egui/crates/egui_glow" }
+emath = { path = "vendor/egui/crates/emath" }
+epaint = { path = "vendor/egui/crates/epaint" }
+epaint_default_fonts = { path = "vendor/egui/crates/epaint_default_fonts" }
+winit = { path = "vendor/winit" }

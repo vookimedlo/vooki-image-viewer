@@ -1,0 +1,71 @@
+# Zkraceny korenovy manifest SolidCraftu: jen zavislosti prevzatych knihoven (viz ../README.md).
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+exclude = ["solidcore"]
+
+[workspace.package]
+version = "0.78.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.100"
+authors = ["SolidCraft contributors"]
+repository = "https://github.com/tangency-labs/solidcraft"
+
+[workspace.dependencies]
+arboard = { version = "3.6", default-features = false }
+cad-geom = { path = "solidcore/crates/cad-geom" }
+cad-mesh = { path = "solidcore/crates/cad-mesh" }
+cad-values = { path = "solidcore/crates/cad-values" }
+egui = { version = "0.38", features = ["default_fonts"] }
+egui-wgpu = "0.38"
+egui-winit = { version = "0.38", default-features = false }
+flate2 = "1.1"
+image = { version = "0.25", default-features = false, features = ["png", "hdr"] }
+log = "0.4"
+muda = { version = "0.21.2", default-features = false }
+naga = { version = "30", default-features = false }
+pollster = "0.4"
+proc-macro2 = "1"
+quote = "1"
+schemars = "1.2"
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+solidcraft-color = { path = "crates/color" }
+solidcraft-icon-svg = { path = "crates/icon-svg" }
+solidcraft-panel-layout = { path = "crates/panel-layout" }
+solidcraft-space-mouse = { path = "crates/space-mouse" }
+solidcraft-theme = { path = "crates/theme" }
+solidcraft-ui-intent = { path = "crates/ui-intent" }
+solidcraft-ui-kit-macros = { path = "crates/ui-kit-macros" }
+solidcraft-ui-registry = { path = "crates/ui-registry" }
+solidcraft-ui-text = { path = "crates/ui-text" }
+solidcraft-viewport = { path = "crates/viewport" }
+solidcraft-viewport-egui = { path = "crates/viewport-egui" }
+solidcraft-viewport-gpu = { path = "crates/viewport-gpu" }
+solidcraft-window-gpu = { path = "crates/window-gpu" }
+syn = { version = "2", features = ["full"] }
+sys-locale = "0.3.2"
+thiserror = "2"
+tiny-skia = { version = "0.12", default-features = false, features = ["std", "simd"] }
+unicode-bidi = "0.3"
+web-time = "1"
+wgpu = { version = "30", default-features = false, features = ["std", "wgsl"] }
+winit = { version = "0.30", default-features = false }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+too_many_arguments = "allow"
+type_complexity = "allow"
+# `!(x > tol)` is our idiom for "not a usable number" (NaN-safe).
+neg_cmp_op_on_partial_ord = "allow"
+# `eprintln!` and `eprint!` panic when stderr is a pipe whose reader has closed, which an agent
+# running `solidcraft mcp` (and the app that one starts) can leave behind (#10111). Write through
+# `solidcraft_geom::note!` (`solidcraft_engine::note!`), which ignores a failed write. Tests are
+# exempt (clippy.toml `allow-print-in-tests`); examples and build scripts allow it at the top.
+print_stderr = "deny"
+

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sestavuje build.ps1, který dodá Version, Program a Root. -->
+<?define Extensions = ani;arw;avif;avifs;bmp;dib;cr2;dng;erf;ff;gif;hdr;heic;heif;heics;hif;ico;jpg;jpeg;jpe;jfif;jxl;mos;mrw;nef;orf;pam;pbm;pcx;pef;pfm;phm;pgm;pic;png;apng;pnm;ppm;psd;psb;pxr;qoi;raf;ras;rw2;sct;sgi;rgb;rgba;bw;srw;svg;svgz;tga;tif;tiff;tim;wbmp;webp;x3f;xbm;xcf;xpm?>
+<?define Capabilities = SOFTWARE\VookiImageViewer\Capabilities?>
+<?define Classes = SOFTWARE\Classes?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <!-- UpgradeCode je stejný jako u verze s Qt, instalace ji proto nahradí. -->
+  <Package Name="VookiImageViewer" Manufacturer="Michal Duda" Version="$(Version)"
+           UpgradeCode="91FA8A80-C971-408A-A735-4EB3D230D9F6" Scope="perMachine"
+           InstallerVersion="500" Language="1033" Compressed="yes">
+    <MediaTemplate EmbedCab="yes" />
+    <MajorUpgrade Schedule="afterInstallInitialize" AllowSameVersionUpgrades="yes"
+                  DowngradeErrorMessage="A later version of [ProductName] is already installed. Setup will now exit." />
+
+    <Icon Id="ProductIcon.ico" SourceFile="$(Root)\packaging\icon\vookiimageviewericon.ico" />
+    <Property Id="ARPPRODUCTICON" Value="ProductIcon.ico" />
+    <Property Id="ARPURLINFOABOUT" Value="https://vookiimageviewer.cz/" />
+    <Property Id="ARPHELPLINK" Value="https://vookiimageviewer.cz/" />
+
+    <WixVariable Id="WixUILicenseRtf" Value="$(Root)\packaging\windows\gpl-3.0.rtf" />
+    <WixVariable Id="WixUIBannerBmp" Value="$(Root)\packaging\windows\wix-vookiimageviewer-banner.png" />
+    <WixVariable Id="WixUIDialogBmp" Value="$(Root)\packaging\windows\wix-vookiimageviewer-dialog.png" />
+    <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALL_ROOT" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALL_ROOT" Name="VookiImageViewer" />
+    </StandardDirectory>
+
+    <Feature Id="Main" Title="VookiImageViewer" AllowAbsent="no">
+      <Component Directory="INSTALL_ROOT">
+        <File Id="Program" Name="VookiImageViewer.exe" Source="$(Program)" KeyPath="yes" />
+
+        <!-- Nabídka Výchozí aplikace ve Windows -->
+        <RegistryValue Root="HKLM" Key="$(Capabilities)" Name="ApplicationDescription" Value="Lightweight image viewer for a fast image preview." Type="string" />
+        <RegistryValue Root="HKLM" Key="$(Capabilities)" Name="ApplicationIcon" Value="[#Program],0" Type="string" />
+        <RegistryValue Root="HKLM" Key="$(Capabilities)" Name="ApplicationName" Value="VookiImageViewer" Type="string" />
+        <RegistryValue Root="HKLM" Key="SOFTWARE\RegisteredApplications" Name="VookiImageViewer" Value="$(Capabilities)" Type="string" />
+
+        <!-- Spuštění jménem z dialogu Spustit -->
+        <RegistryValue Root="HKLM" Key="SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\VookiImageViewer.exe" Value="[#Program]" Type="string" />
+        <RegistryValue Root="HKLM" Key="SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\VookiImageViewer.exe" Name="Path" Value="[INSTALL_ROOT]" Type="string" />
+
+        <!-- Nabídka Otevřít v programu. Výchozí program zůstává volbou uživatele
+             a obyčejné hodnoty nespouštějí opravu instalace jako prvek ProgId. -->
+        <RegistryValue Root="HKLM" Key="$(Classes)\Applications\VookiImageViewer.exe\shell\open" Name="FriendlyAppName" Value="VookiImageViewer" Type="string" />
+        <RegistryValue Root="HKLM" Key="$(Classes)\Applications\VookiImageViewer.exe\shell\open\command" Value="&quot;[#Program]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKLM" Key="$(Classes)\VookiImageViewer.Image" Value="VookiImageViewer Image" Type="string" />
+        <RegistryValue Root="HKLM" Key="$(Classes)\VookiImageViewer.Image\DefaultIcon" Value="&quot;[#Program]&quot;,0" Type="string" />
+        <RegistryValue Root="HKLM" Key="$(Classes)\VookiImageViewer.Image\shell\open\command" Value="&quot;[#Program]&quot; &quot;%1&quot;" Type="string" />
+        <?foreach Extension in $(Extensions)?>
+        <RegistryValue Root="HKLM" Key="$(Classes)\Applications\VookiImageViewer.exe\SupportedTypes" Name=".$(Extension)" Value="" Type="string" />
+        <RegistryValue Root="HKLM" Key="$(Classes)\.$(Extension)\OpenWithProgids" Name="VookiImageViewer.Image" Value="" Type="string" />
+        <RegistryValue Root="HKLM" Key="$(Capabilities)\FileAssociations" Name=".$(Extension)" Value="VookiImageViewer.Image" Type="string" />
+        <?endforeach?>
+      </Component>
+      <Component Directory="INSTALL_ROOT">
+        <File Name="LICENSE.txt" Source="$(Root)\LICENSE" />
+      </Component>
+      <!-- Obyčejní zástupci, inzerovaní by mohli spustit opravu instalace. -->
+      <Component Directory="INSTALL_ROOT">
+        <Shortcut Name="VookiImageViewer" Directory="ProgramMenuFolder" Target="[INSTALL_ROOT]VookiImageViewer.exe" Icon="ProductIcon.ico" WorkingDirectory="INSTALL_ROOT" />
+        <Shortcut Name="VookiImageViewer" Directory="DesktopFolder" Target="[INSTALL_ROOT]VookiImageViewer.exe" Icon="ProductIcon.ico" WorkingDirectory="INSTALL_ROOT" />
+        <RegistryValue Root="HKCU" Key="Software\Michal Duda\VookiImageViewer" Name="Shortcuts" Value="1" Type="integer" KeyPath="yes" />
+      </Component>
+    </Feature>
+  </Package>
+</Wix>
